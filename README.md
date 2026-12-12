@@ -5,6 +5,69 @@ LLMs, RAG & Agentic AI · B.Tech CSE 2024–28
 
 An interactive 3D web project that answers the whole problem statement as the responsible-AI lead's briefing to the founders.
 
+<p align="center">
+  <img alt="Case 109" src="https://img.shields.io/badge/Case-109-7c5cff?style=flat-square">
+  <img alt="Three.js 3D" src="https://img.shields.io/badge/3D-Three.js-111827?style=flat-square&logo=three.js&logoColor=white">
+  <img alt="Node 20 or newer" src="https://img.shields.io/badge/Node.js-%E2%89%A5%2020-5fa04e?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="Runs offline" src="https://img.shields.io/badge/runs-offline-22d3ee?style=flat-square">
+  <img alt="Voice engine: Chatterbox, local" src="https://img.shields.io/badge/voice-Chatterbox%20(local)-f59e0b?style=flat-square">
+  <img alt="297 automated checks" src="https://img.shields.io/badge/automated%20checks-297-34d399?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/images/01-hero.jpg" alt="Awaaz Voice Studio home page: a glowing 3D voice orb with the title, headline numbers and navigation" width="100%">
+</p>
+
+## A quick look
+
+*Screenshots of the running app (Chrome).*
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/02-numbers.jpg" alt="Task 129.2: the three answers, 100 malicious clones, 1,194 genuine users lost and Rs 6,000 a month, each with its working"><br><sub><b>The numbers.</b> Tasks 129.2 (a), (b), (c), each with its working shown.</sub></td>
+    <td width="50%"><img src="docs/images/04-consent.jpg" alt="The live-consent challenge: a random single-use sentence, a microphone waveform and a simulated audit-log entry"><br><sub><b>The live-consent challenge.</b> A fresh sentence every time, so a pre-recorded clip can't pass.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/03-impact-lab.jpg" alt="The Impact Lab: a 3D month simulation with particles flowing through consent, public-figure, text and watermark gates, sliders for every assumption and a residual-risk waterfall" width="100%">
+  <br><sub><b>The Impact Lab.</b> Each particle is a clone attempt flowing through the four gates. Move any slider and the answers, the waterfall and the simulation update together.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/05-clone-studio.jpg" alt="Clone Studio: upload a voice sample, with a live list of the safeguard gates and their status"><br><sub><b>Clone Studio.</b> Clones <i>your own</i> voice locally, but only after the gates. The public-figure gate is shown as "not run here" because it needs a database of famous voices.</sub></td>
+    <td width="50%"><img src="docs/images/06-watermark.jpg" alt="Task 129.3: a grid of dots showing how many watermarked clips are detected, with the limits of watermarking listed"><br><sub><b>A watermark is a receipt, not a lock.</b> 96% detected in MP3, 71% over phone lines, so 29 in 100 slip through.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/07-policy.jpg" alt="Task 129.4: the one-page policy beside a checklist of the six required elements"><br><sub><b>The policy,</b> checked against the six elements the brief requires.</sub></td>
+    <td width="50%"><img src="docs/images/08-verdict.jpg" alt="Task 129.5: the case for and the case against offering instant cloning"><br><sub><b>The verdict.</b> Both sides argued, then a recommendation: yes to cloning, no to instant, anonymous, unlabelled cloning.</sub></td>
+  </tr>
+</table>
+
+### Ask the Responsible-AI lead
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/assistant-1-answer.jpg" alt="The assistant's answer: a third clone for an unverified user is denied by the rate limit, with a source chip"></td>
+    <td width="33%"><img src="docs/images/assistant-2-retrieval.jpg" alt="The How I answered panel: five retrieved sources with their keyword-search scores"></td>
+    <td width="33%"><img src="docs/images/assistant-3-policy-gates.jpg" alt="The policy run as code: seven gates, with live consent and the rate limit failing"></td>
+  </tr>
+  <tr>
+    <td><sub><b>1.</b> It answers from the project's own sources and cites them.</sub></td>
+    <td><sub><b>2.</b> "How I answered": the five passages retrieved (BM25 keyword search) and their scores.</sub></td>
+    <td><sub><b>3.</b> A tool call: the written policy, run gate by gate as code. The verdict comes from the tool, not from the model's arithmetic.</sub></td>
+  </tr>
+</table>
+
+<sub>These three frames are one real answer in the live mode (Claude through a signed-in Claude Code login). The question was "An unverified user already made 2 clones today and wants a third. Is that allowed?"</sub>
+
+### The one-page policy, as a PDF
+
+<p align="center">
+  <img src="docs/images/policy-onepage.jpg" alt="The one-page Voice Safeguards Policy (AVS-RAI-01) with eight numbered sections" width="62%">
+</p>
+
 ## Open it
 
 | How | When to use |
@@ -24,7 +87,7 @@ Best in Chrome, Edge, Safari or Firefox with WebGL. Without WebGL the 3D backdro
 | **Task 129.4** safeguards policy, **one page** | Site §129.4 · `report/Awaaz_Safeguards_Policy_OnePage.pdf` · Report p.5 |
 | **Task 129.5** the hard question, both sides + recommendation | Site §129.5 · Report p.6 |
 | Deliverables: calculations · one-page policy · reasoned recommendation | `report/Awaaz_Voice_Studio_Report.pdf` (6 pages) |
-| **Viva preparation** (private study aid, not a submitted deliverable) | `study/Awaaz_Viva_Study_Guide.pdf` (30 pages: plain-words overview, concept primers, the numbers with working, 60+ likely questions with model answers, practice problems, demo script, limitations, glossary, one-page cheat sheet) |
+| **Viva preparation** (private study aid, not a submitted deliverable) | `study/Awaaz_Viva_Study_Guide.pdf` (build it locally with `npm run pdf`; it is not stored in this repo. 30 pages: plain-words overview, concept primers, the numbers with working, 60+ likely questions with model answers, practice problems, demo script, limitations, glossary, one-page cheat sheet) |
 
 ### Headline answers (from the brief's data)
 
@@ -148,4 +211,5 @@ test/voice.test.mjs, fake-voice-worker.mjs, wav.mjs   Clone Studio tests (fake e
 src/*.template.html       site, report, one-page policy fragment
 assets/                   css, bundled app.js, fonts (offline)
 report/                   print pages + PDFs
+docs/images/              screenshots used in this README
 ```
