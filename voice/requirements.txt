@@ -1,0 +1,3 @@
+chatterbox-tts==0.1.7
+# the watermark library (resemble-perth) imports pkg_resources, which setuptools 81+ no longer ships
+setuptools<81

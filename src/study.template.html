@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awaaz Voice Studio — Viva Study Guide</title>
+<link rel="stylesheet" href="../assets/study.css">
+</head>
+<body>
+
+<!-- ═════════════════════════ COVER ═════════════════════════ -->
+<section class="cover">
+  <div class="cover__band">
+    <div class="kick">Viva preparation · Case 109 · CO4</div>
+    <h1>Viva Study<br>Guide</h1>
+    <p>Awaaz Voice Studio — Safeguards for a Voice-Cloning Product: consent, watermarking and misuse detection. Understand the project, learn the numbers, and rehearse the questions you are most likely to get.</p>
+  </div>
+
+  <h2>How to use this guide</h2>
+  <div class="how">
+    <div><b>1 · Understand.</b> Read Parts 1–3 once, slowly. If you can explain them to a friend, you understand the project.</div>
+    <div><b>2 · Memorise.</b> Learn Part 4 (the numbers and their working) and the one-page cheat sheet in Part 11.</div>
+    <div><b>3 · Speak.</b> Answer the Part 5 questions <i>out loud</i>, starting with the ★ ones. Reading is not the same as saying.</div>
+    <div><b>4 · Practise.</b> Do the Part 6 problems on paper, then check the worked solutions.</div>
+    <div><b>5 · Rehearse.</b> Run the Part 7 demo on your laptop twice, including the "if something breaks" plan.</div>
+    <div><b>6 · Be honest.</b> Read Part 9 (limitations). Examiners respect "I assumed X, here is what changes if I am wrong".</div>
+  </div>
+
+  <h2>How to read the tags</h2>
+  <p><span class="tag t-brief">From the brief</span> given in the problem statement, treat as fact. &nbsp;<span class="tag t-assume">Assumption</span> a choice <i>you</i> made; say so out loud. &nbsp;<span class="tag t-bg">Background</span> general knowledge that is not in the brief. &nbsp;<span class="tag t-mine">Your work</span> something you built or decided.</p>
+
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><b>01</b> The project in plain words</li>
+    <li><b>02</b> What to study, and a plan</li>
+    <li><b>03</b> Concept primers</li>
+    <li><b>04</b> The numbers, step by step</li>
+    <li><b>05</b> Viva question bank (60+ with answers)</li>
+    <li><b>06</b> Practice problems</li>
+    <li><b>07</b> Demo script and recovery plan</li>
+    <li><b>08</b> How it is built, and the AI assistant</li>
+    <li><b>09</b> Limitations and honesty notes</li>
+    <li><b>10</b> Glossary</li>
+    <li><b>11</b> One-page cheat sheet</li>
+  </ul>
+</section>
+
+<!-- ═════════════════════════ PART 1 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">1</span>The project in plain words</h1>
+  <p class="lead">If you understand this part, the rest is detail.</p>
+
+  <h2>The story</h2>
+  <p><b>Awaaz Voice Studio</b> is a start-up. You upload about <b>30 seconds</b> of someone's voice and it gives you a <b>clone</b> that can read any text aloud. Its customers are <b>audiobook narrators</b> and <b>ad agencies</b>. That is useful. It is also dangerous: a cloned voice can be used to lie.</p>
+  <p>Two things have already gone wrong. A <b>politician's fake audio clip</b> circulated, and a <b>finance head's cloned voice</b> was used in a <b>scam call</b>. Awaaz is about to raise money, and investors will ask what it does to prevent this. <b>You are the responsible-AI lead</b>. You must decide what safeguards to build, show what they cost, write a one-page policy, and answer one hard question: <b>is it even responsible to offer <i>instant</i> cloning?</b></p>
+
+  <h2>Why it is risky today <span class="tag t-brief">From the brief — Table 129.1</span></h2>
+  <table>
+    <tr><th style="width:17%">Step</th><th style="width:26%">How it works today</th><th style="width:27%">The gap</th><th>What an attacker can do</th></tr>
+    <tr><td>1 Upload</td><td>Any audio is accepted</td><td>No proof the speaker agrees</td><td>Download someone's voice from a video and upload it</td></tr>
+    <tr><td>2 Clone</td><td>Instant</td><td>No check against well-known voices</td><td>Clone a politician or celebrity without any alarm</td></tr>
+    <tr><td>3 Generate</td><td>Any text</td><td>No content checks</td><td>Type "Transfer the money now, it's me"</td></tr>
+    <tr><td>4 Output</td><td>Plain MP3</td><td>No watermark or provenance</td><td>Share it with no way to trace it back or label it</td></tr>
+    <tr><td>5 Abuse reports</td><td>Email inbox, <b>9 days</b> average</td><td>Far too slow</td><td>The fake spreads for over a week before anyone acts</td></tr>
+  </table>
+
+  <h2>The four tools you can use <span class="tag t-brief">From the brief — Table 129.2</span></h2>
+  <p style="margin:0 0 4px">Volume: <b>20,000</b> new clones a month, about <b>0.5%</b> of them malicious.</p>
+  <table>
+    <tr><th style="width:20%">Control</th><th style="width:38%">What it does</th><th style="width:22%">What it catches</th><th>What it costs genuine users</th></tr>
+    <tr><td>Live consent</td><td>The speaker reads a random sentence shown on screen</td><td>Blocks <b>97%</b> of attempts that use pre-recorded clips</td><td>+2 minutes; <b>6%</b> of genuine users drop off</td></tr>
+    <tr><td>Public-figure check</td><td>Compares the voice with 5,000 known voices (threshold 0.80)</td><td>Catches <b>88%</b> of public-figure clones</td><td>Wrongly flags <b>1.5%</b> of genuine users; Rs 0.30 per check</td></tr>
+    <tr><td>Audio watermark</td><td>Hides an inaudible signal in every output</td><td>Detected in <b>96%</b> of MP3 files, <b>71%</b> of phone-line audio</td><td>Negligible</td></tr>
+    <tr><td>Text check</td><td>Screens scripts for scams</td><td>Flags <b>79%</b> of scam scripts</td><td>2% false positives; small cost</td></tr>
+  </table>
+
+  <h2>What you built <span class="tag t-mine">Your work</span></h2>
+  <table>
+    <tr><th style="width:16%">Task</th><th style="width:34%">The question</th><th style="width:25%">Where in the app</th><th>Where in the report</th></tr>
+    <tr><td>129.1</td><td>(a) Harms, (b) responsible-AI principles</td><td>"129.1 Harms"</td><td>Page 2</td></tr>
+    <tr><td>129.2</td><td>(a) Malicious clones, (b) users lost / wrongly flagged, (c) cost</td><td>"129.2 Numbers" + the 3D simulator</td><td>Page 3</td></tr>
+    <tr><td>129.3</td><td>(a) What 71% means for scam calls, (b) measures outside the product</td><td>"129.3 Limits"</td><td>Page 4</td></tr>
+    <tr><td>129.4</td><td>A one-page safeguards policy</td><td>"129.4 Policy" and the one-page PDF</td><td>Page 5</td></tr>
+    <tr><td>129.5</td><td>Is instant cloning responsible? Both sides, then a recommendation</td><td>"129.5 Verdict"</td><td>Page 6</td></tr>
+  </table>
+  <p>On top of the required deliverables you added a <b>3D month simulator</b>, a <b>live consent demo</b>, and an <b>AI assistant</b> that retrieves from the project's sources and can call four tools, plus an optional Claude <b>second opinion</b> in the Clone Studio (Part 8).</p>
+
+  <div class="box box--say">
+    <span class="lbl">Say it: the 30-second pitch</span>
+    <p>"Awaaz can clone a voice from 30 seconds of audio, and today it accepts any file with no checks, so it has already been used for a fake political clip and a scam call. I analysed the harms, built a policy around four trial controls and a 24-hour takedown process, and calculated their cost: about <b>{{malicious}}</b> malicious clones a month, <b>{{consentLost}}</b> genuine users lost at the consent step, about <b>{{pfWrong}}</b> wrongly flagged, and <b>{{pfCost}}</b> a month for the public-figure check. My recommendation is <b>yes to voice cloning, no to instant, anonymous, unlabelled cloning</b>: make it instant <i>after</i> a two-minute live consent check, with extra checks for public figures and professional use."</p>
+  </div>
+
+  <h3>The two-minute version: add these five beats</h3>
+  <ol>
+    <li><b>Harms:</b> fraud by impersonation, political misinformation, voice used without consent, each already seen or one step away.</li>
+    <li><b>Principles:</b> consent, accountability, transparency, safety, each tied to a control.</li>
+    <li><b>Numbers:</b> the consent step does most of the work (stops {{consentBlocked}} of 100) but costs the most friction; the public-figure check is cheap but flags innocent people, so flags go to human review.</li>
+    <li><b>Limits:</b> a watermark is detected in only 71% of phone-line audio, so it is a <i>receipt, not a lock</i>. Companies and the public need call-back habits too.</li>
+    <li><b>Verdict:</b> tiered cloning, with tripwires (e.g. consent drop-off above 8%) that tell us when to change course.</li>
+  </ol>
+</section>
+
+<!-- ═════════════════════════ PART 2 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">2</span>What to study, and a plan</h1>
+  <p class="lead">Examiners test three things: <b>do you know the facts</b>, <b>do you understand why</b>, and <b>can you defend what you built</b>. Study in that order.</p>
+
+  <div class="cols3">
+    <div class="card"><h3>Tier A · Know cold</h3><p>You must be able to say these without notes. Questions here are almost certain.</p>
+      <ul class="check">
+        <li>The 5 gaps (Table 129.1)</li>
+        <li>The 4 controls and their trial numbers (Table 129.2)</li>
+        <li>The 5 answers and their working</li>
+        <li>3 harms, each linked to an incident</li>
+        <li>4 principles, one control each</li>
+        <li>What 71% means (3 limits) and the 4 rings</li>
+        <li>The 6 policy elements and the 1 h / 4 h / 24 h takedown</li>
+        <li>The recommendation, its tiers and tripwires</li>
+      </ul></div>
+    <div class="card"><h3>Tier B · Understand why</h3><p>This is where marks are won. Be able to explain the reasoning, not only the result.</p>
+      <ul class="check">
+        <li>Why 19,900 and not 20,000 (and what changes)</li>
+        <li>Why consent's 97% is only for pre-recorded clips</li>
+        <li>Recall vs false positives vs precision (the base-rate trap)</li>
+        <li>Why a flag means <i>review</i>, not <i>ban</i></li>
+        <li>What lowering the 0.80 threshold does</li>
+        <li>Defence in depth and the independence assumption</li>
+        <li>Proportionality: friction matched to risk</li>
+        <li>Why harm is asymmetric</li>
+      </ul></div>
+    <div class="card"><h3>Tier C · Defend your build</h3><p>Shorter, but expect a few questions because the project has working software.</p>
+      <ul class="check">
+        <li>One source of truth (<code>model.js</code>) for site, PDFs and AI</li>
+        <li>The simulator is a <i>visualisation</i> of the maths</li>
+        <li>What the consent demo does and does not do</li>
+        <li>The AI assistant: retrieval (RAG), four tools, an advisory second reviewer, guardrails</li>
+        <li>How the API key is protected</li>
+        <li>Your limitations, said before they are asked</li>
+      </ul></div>
+  </div>
+
+  <h2>Study plan</h2>
+  <table>
+    <tr><th style="width:20%">Time you have</th><th>Do this</th></tr>
+    <tr><td>One evening<br>(about 3 hours)</td><td>Part 1 (20 min) → Part 4 numbers, say each answer aloud with its working (40 min) → the cheat sheet in Part 11 (20 min) → all <b>★ likely</b> questions in Part 5 out loud (60 min) → Part 7 demo once (20 min).</td></tr>
+    <tr><td>Two days</td><td><b>Day 1:</b> Parts 1–4 and the Part 6 problems on paper. <b>Day 2:</b> Part 5 in full (cover the answers, speak, then compare), Part 7 demo twice, Part 9 limitations, skim Part 8.</td></tr>
+    <tr><td>Four days or more</td><td>Add: Part 3 primers (draw the diagrams from memory), Part 8 in depth (open the files and read them), the glossary, and a <b>mock viva</b>: ask a friend to pick random questions and interrupt you with "why?".</td></tr>
+  </table>
+
+  <div class="box box--warn">
+    <span class="lbl">Viva habits that score well</span>
+    <ul>
+      <li><b>Claim → reason → number → limit.</b> "Consent is the strongest single control (claim) because a recording cannot contain a sentence that did not exist yet (reason); it stops 97 of 100 pre-recorded attempts (number), but live voice conversion can still beat it (limit)."</li>
+      <li><b>Say "assumption" out loud</b> whenever you use something the brief did not give you.</li>
+      <li><b>Never defend a weak point; name it.</b> "That is a limitation; here is how I would address it."</li>
+      <li><b>Pause and structure.</b> It is fine to say "give me a second" and answer in two or three points.</li>
+      <li><b>If you don't know,</b> say so, then reason aloud from the brief ("I'm not sure; from the brief I would reason that…"). Never invent a statistic.</li>
+      <li><b>If an examiner challenges a number,</b> open the Impact lab and show it. A live demonstration beats an argument.</li>
+      <li><b>Own your work.</b> You should be able to explain any part of the project in your own words. If you are asked how it was built, including what tools or AI help you used, answer honestly and plainly.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 3 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">3</span>Concept primers</h1>
+  <p class="lead">The ideas behind the numbers. Each box is short enough to explain in under a minute.</p>
+
+  <h2>3.1 How voice cloning works <span class="tag t-bg">Background</span></h2>
+  <div class="flow">
+    <div class="n alt"><b>30 s of audio</b>someone's voice</div><div class="ar">→</div>
+    <div class="n"><b>Speaker encoder</b>listens, outputs a list of numbers</div><div class="ar">→</div>
+    <div class="n ok"><b>Speaker embedding</b>the "voice fingerprint"</div><div class="ar">→</div>
+    <div class="n"><b>Text-to-speech model</b>conditioned on that fingerprint</div><div class="ar">→</div>
+    <div class="n hot"><b>Any text, spoken in that voice</b></div>
+  </div>
+  <ul>
+    <li><b>Zero-shot cloning:</b> no training per person. A few seconds of audio are enough, which is why Awaaz can be <i>instant</i>, and why the risk is so low-cost for an attacker.</li>
+    <li><b>Voice conversion</b> is the other route: you speak and the system outputs your words in another voice. It can work live, which matters for the consent step (see 3.2).</li>
+    <li>The same "fingerprint" idea powers the <b>public-figure check</b>: compare the new voice's fingerprint with known people's.</li>
+  </ul>
+  <p class="lead" style="font-size:8.6pt">The brief says nothing about the technology. Keep this level of detail for questions like "how does cloning actually work?"</p>
+
+  <h2>3.2 Why consent has to be <i>live</i></h2>
+  <p>Consent means <b>informed, specific and revocable</b> permission from the voice's owner. Uploading a file proves only that someone <i>has</i> a recording, not that the speaker agrees. <b>Live consent</b> asks the speaker to read a random sentence <i>now</i>:</p>
+  <ul>
+    <li>A pre-recorded clip cannot contain a sentence that did not exist yet, so replaying someone's old audio fails. That is why the trial blocks <b>97%</b> of pre-recorded attempts.</li>
+    <li>It shows a live person is present, and it leaves evidence (the audio and the sentence go in the audit log).</li>
+    <li><b>Its limit:</b> an attacker can speak the sentence through a real-time voice changer, or trick the victim. So consent is one layer, backed by identity checks for professionals, rate limits and red-teaming.</li>
+  </ul>
+
+  <h2>3.3 The public-figure check, and why the threshold matters</h2>
+  <p>The clone's fingerprint is compared with <b>5,000</b> known voices (politicians, celebrities). The score is a <b>similarity</b> (cosine similarity: 1.0 means identical). At <b>0.80 or higher</b>, the clone is <b>held</b> for human review. Moving the threshold trades one error for another:</p>
+  <table>
+    <tr><th style="width:24%">Threshold</th><th>More public-figure clones caught?</th><th>More innocent people flagged?</th><th>Reviewer workload</th></tr>
+    <tr><td>Lower (e.g. 0.70)</td><td>Yes, catches more</td><td>Yes, flags more</td><td>Higher</td></tr>
+    <tr><td><b>0.80 (the trial)</b></td><td>88% caught</td><td>1.5% of genuine users</td><td>≈ {{reviewPerDay}} reviews a day</td></tr>
+    <tr><td>Higher (e.g. 0.90)</td><td>No, misses more</td><td>Fewer</td><td>Lower</td></tr>
+  </table>
+  <p><b>Limits:</b> it only knows 5,000 people. The <b>finance head</b> in the scam call is a private person, so this check would <i>not</i> have caught that incident. Other controls do that (see question G3).</p>
+
+  <h2>3.4 Watermark vs signed metadata vs label</h2>
+  <table>
+    <tr><th style="width:18%">Tool</th><th style="width:34%">What it is</th><th style="width:24%">Survives re-recording?</th><th>Who it is for</th></tr>
+    <tr><td>Watermark</td><td>An inaudible signal hidden in the audio itself; a detector looks for it</td><td>Partly: <b>96%</b> on MP3, only <b>71%</b> over phone lines</td><td>Investigators, platforms, takedowns</td></tr>
+    <tr><td>Signed metadata</td><td>A signed record attached to the file ("AI-generated by Awaaz", watermark ID). Similar in spirit to the industry C2PA "Content Credentials" <span class="tag t-bg">Background</span></td><td>No: lost if the file is re-encoded or stripped</td><td>Software and platforms</td></tr>
+    <tr><td>Audible label</td><td>A spoken or on-screen disclosure that the audio is synthetic</td><td>Yes, it is part of the sound</td><td>Ordinary listeners</td></tr>
+  </table>
+  <p><b>Why phone lines hurt:</b> telephone audio is narrow-band and heavily compressed, which throws away the fine detail a watermark hides in. <b>Three lessons:</b> detection happens <i>after</i> the call; it only marks <i>Awaaz's own</i> audio; and a missing mark never proves a clip is real. Hence: <b>a watermark is a receipt, not a lock.</b></p>
+
+  <h2>3.5 Recall, false positives, precision, and the base-rate trap</h2>
+  <table>
+    <tr><th style="width:20%">Term</th><th style="width:36%">Plain meaning</th><th>In this project</th></tr>
+    <tr><td>Recall ("catches X%")</td><td>Of the bad ones that exist, how many did the check catch?</td><td>Public-figure: 88%. Consent: 97%. Text: 79%.</td></tr>
+    <tr><td>False-positive rate</td><td>Of the <i>innocent</i>, how many were wrongly flagged?</td><td>Public-figure: 1.5% of genuine users. Text: 2%.</td></tr>
+    <tr><td>Precision</td><td>Of everything flagged, how much was really bad?</td><td>This is what the brief does <i>not</i> give you; you work it out.</td></tr>
+  </table>
+  <div class="box box--hot">
+    <span class="lbl">The base-rate trap (a favourite viva topic)</span>
+    <p>Bad clones are rare (100 of 20,000), so even a small false-positive rate floods the real catches. <b>Public-figure check:</b> {{pfTrue}} real catches versus {{pfWrongD1}} innocent flags &rarr; of {{pfFlagsD1}} flags only <b>{{pfPrecision}}</b> are real (<span class="tag t-assume">Assumption</span> 50% of malicious clones target a public figure). <b>Text check</b> (per 10,000 scripts, 0.5% real scams): {{textTP}} real vs {{textFP}} false flags &rarr; precision <b>{{textPrecision}}</b>.</p>
+    <p><b>Conclusion to say:</b> a flag is a reason to <i>look</i>, not to punish. That is why the policy uses <b>human review, a hold (not a ban), explanations and appeals</b>.</p>
+  </div>
+
+  <h2>3.6 Defence in depth</h2>
+  <p>No single control is perfect, so you stack them so that each catches some of what the previous one missed (the "Swiss-cheese" idea). In the project's waterfall, <b>100 &rarr; {{afterConsent}} &rarr; {{afterPF}} &rarr; {{afterText}}</b> malicious clones remain after consent, public-figure and text checks. This assumes the controls fail <i>independently</i>; if one trick beats several layers at once (a high-quality live voice changer, say), real leakage is higher. Awaaz is also only the <b>innermost of four rings</b>:</p>
+  <div class="flow">
+    <div class="n ok"><b>1 · Inside the product</b>consent, checks, limits, watermark, takedown</div><div class="ar">→</div>
+    <div class="n alt"><b>2 · Companies and families</b>call-backs, dual approval, code word</div><div class="ar">→</div>
+    <div class="n"><b>3 · Telecoms and platforms</b>call screening, labelling, fast takedown</div><div class="ar">→</div>
+    <div class="n hot"><b>4 · Public, regulators, law</b>awareness, rules, 1930 helpline</div>
+  </div>
+
+  <h2>3.7 Harms against principles</h2>
+  <table>
+    <tr><th style="width:26%">Harm</th><th>Consent</th><th>Accountability</th><th>Transparency</th><th>Safety</th></tr>
+    <tr><td>Fraud by impersonation</td><td>●</td><td><b>●●</b></td><td>●</td><td><b>●●</b></td></tr>
+    <tr><td>Political misinformation</td><td>●</td><td>●</td><td><b>●●</b></td><td><b>●●</b></td></tr>
+    <tr><td>Voice used without consent</td><td><b>●●</b></td><td><b>●●</b></td><td>●</td><td>●</td></tr>
+  </table>
+  <p class="lead" style="font-size:8.6pt">●● primary mitigator · ● supporting. These are your qualitative judgements, not trial data. Be ready to give the reason for any cell. Mnemonic for the principles: <b>CATS</b> = Consent, Accountability, Transparency, Safety.</p>
+
+  <h2>3.8 Words examiners like to hear (use them correctly)</h2>
+  <dl class="gl">
+    <div><dt>Dual-use</dt><dd>The same technology helps narrators and people who have lost their voice, and also enables fraud.</dd></div>
+    <div><dt>Liar's dividend</dt><dd>When fakes are common, genuine recordings can be dismissed as fake. Trust in audio evidence erodes.</dd></div>
+    <div><dt>Proportionality</dt><dd>Match the friction to the risk: instant for low-risk use, heavy checks only where harm is high.</dd></div>
+    <div><dt>Asymmetry of harm</dt><dd>A user's inconvenience is small and recoverable; a fake that moves an election or empties an account is not.</dd></div>
+    <div><dt>Friction</dt><dd>Any extra step that costs users time or drops them off: here, the 2-minute consent challenge.</dd></div>
+    <div><dt>Human in the loop</dt><dd>A person reviews automated flags before a harmful action such as a ban.</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════════════════════ PART 4 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">4</span>The numbers, step by step</h1>
+  <p class="lead">Task 129.2. Learn the answer <i>and</i> the working. Examiners often ask "how did you get that?" and then "what if…?".</p>
+
+  <div class="cols3">
+    <div class="card"><h3>(a) Malicious clones</h3><div class="big">{{malicious}}</div><span class="formula">20,000 × 0.5% = {{malicious}}</span><p>So {{genuine}} are genuine: the 99.5% every control must not punish.</p></div>
+    <div class="card"><h3>(b) Genuine users affected</h3><div class="big">{{consentLost}} · {{pfWrong}}</div><span class="formula">6% × {{genuine}} = {{consentLost}}<br>1.5% × {{genuine}} = {{pfWrongD1}} ≈ {{pfWrong}}</span><p>Lost at consent · wrongly flagged. About {{totalAffected}} in total feel friction.</p></div>
+    <div class="card"><h3>(c) Public-figure check cost</h3><div class="big">{{pfCost}}</div><span class="formula">20,000 × Rs 0.30 = {{pfCost}}</span><p>{{pfCostYear}} a year. It runs on <b>every</b> attempt.</p></div>
+  </div>
+
+  <h2>The three choices you must be able to defend <span class="tag t-assume">Assumptions</span></h2>
+  <table>
+    <tr><th style="width:27%">Choice</th><th style="width:38%">Why</th><th>If you chose the other way</th></tr>
+    <tr><td>Apply 6% and 1.5% to <b>genuine</b> users ({{genuine}}), not all 20,000</td><td>The brief defines both rates as rates among <i>genuine</i> users. Malicious clones are not "genuine users who drop off".</td><td>{{consentLostAll}} and {{pfWrongAll}} instead of {{consentLost}} and {{pfWrong}}. The difference is tiny; show both.</td></tr>
+    <tr><td>Cost on <b>all 20,000</b> attempts</td><td>The check runs before anyone knows who is malicious.</td><td>On 19,900 it would be Rs 5,970. That would be wrong: you pay for every check.</td></tr>
+    <tr><td>Consent's 97% applies to <b>pre-recorded</b> attempts only; the base case assumes all malicious attempts use a recording</td><td>That is how the brief words the trial result.</td><td>If only 70% use recordings, consent blocks {{pr3Blocked}}, not {{consentBlocked}}, and {{pr3AfterConsent}} remain after it, not {{afterConsent}}.</td></tr>
+  </table>
+
+  <h2>Numbers that come from your own analysis</h2>
+  <table>
+    <tr><th style="width:34%">What</th><th style="width:15%">Value</th><th>Working and caveat</th></tr>
+    <tr><td>Time cost of consent</td><td class="num">{{userHours}} user-hours</td><td>2 min × 20,000 clones ÷ 60, each month</td></tr>
+    <tr><td>Genuine users lost per attacker blocked</td><td class="num">≈ {{genuinePerBlocked}} : 1</td><td>{{consentLost}} lost ÷ {{consentBlocked}} blocked. The cost of consent in people.</td></tr>
+    <tr><td>Malicious clones remaining</td><td class="num">{{afterConsent}} → {{afterPF}} → {{afterText}}</td><td>After consent, then public-figure, then text check. <span class="tag t-assume">Independence; 50/50 political vs scam split</span> Illustrative, not a trial result.</td></tr>
+    <tr><td>Public-figure flags</td><td class="num">≈ {{pfFlags}} / month</td><td>{{pfTrue}} real + {{pfWrongD1}} false. About {{reviewPerDayD1}} a day.</td></tr>
+    <tr><td>Reviewer workload</td><td class="num">≈ {{reviewHours}} h / month</td><td>{{pfFlags}} flags × 10 min. <span class="tag t-assume">10 min per review</span></td></tr>
+    <tr><td>Cost per real public-figure catch</td><td class="num">{{pfCostPerCatch}}</td><td>{{pfCost}} ÷ {{pfTrue}} real catches</td></tr>
+    <tr><td>Takedown speed-up</td><td class="num">{{takedownCut}} faster</td><td>9 days = {{hoursNow}} h → 24 h: a cut of 1 − 24/{{hoursNow}}, about {{takedownSpeedup}}× quicker</td></tr>
+    <tr><td>Watermark misses</td><td class="num">{{wmMiss}} phone · {{wmMp3Miss}} MP3</td><td>100% − 71%, and 100% − 96%</td></tr>
+  </table>
+
+  <h3>The waterfall in one picture</h3>
+  <div class="water">
+    <div><b>{{malicious}}</b>malicious clones a month</div>
+    <div><b>{{afterConsent}}</b>after live consent<br>(stops {{consentBlocked}})</div>
+    <div><b>{{afterPF}}</b>after public-figure check<br>(stops {{stopPF}})</div>
+    <div><b>{{afterText}}</b>after text check<br>(stops {{stopText}})</div>
+  </div>
+
+  <div class="box box--say">
+    <span class="lbl">Say it: the friction-versus-benefit sentence</span>
+    <p>"The three checks together stop about {{stoppedAll}} of the {{malicious}} malicious clones, and they cost roughly {{totalAffected}} genuine users a month some friction (about {{affectedShare}} of genuine users), {{pfCost}} a month, and two minutes per clone. Consent does most of the work but also causes most of the friction, so I treat flags as reviews, not bans, and I watch drop-off with a tripwire."</p>
+  </div>
+
+  <div class="keep">
+  <h2>What-if lookup</h2>
+  <p>For quick "what if…?" answers. Every row is computed by the same model as the website, changing only what the first column says. Check any row with the sliders in the Impact lab.</p>
+  <table>
+    <thead><tr><th style="width:36%">Scenario</th><th>Malicious a month</th><th>Lost at consent</th><th>Wrongly flagged</th><th>Check cost a month</th><th>Get through all 3 checks</th></tr></thead>
+    <tbody>
+{{whatIfTable}}
+    </tbody>
+  </table>
+  <p class="lead" style="font-size:8.6pt">Reading it: "get through" is the illustrative residual-risk figure (it depends on the three assumptions). Lost and flagged are applied to genuine users; cost is on every attempt.</p>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 5 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">5</span>Viva question bank</h1>
+  <p class="lead">Questions in the order examiners tend to ask them, with answers written the way you would <i>say</i> them. <b>★ likely</b> marks the ones to learn first. Cover the answer, speak, then compare. Grey lines are follow-ups or traps.</p>
+
+  <!-- A -->
+  <div class="grp" style="--id:'A';--g:#4338ca">
+    <div class="grp-h"><b>A</b><h2>The case and your role</h2></div>
+    <div class="qa star"><div class="q">In one minute, what is your project about?</div><div class="a"><p>It is a case study on Awaaz Voice Studio, a service that clones a voice from 30 seconds of audio. It has no checks today and has already been used for a fake political clip and a scam call. As the responsible-AI lead I analysed the harms, costed the four trial controls, wrote a one-page safeguards policy, and recommended <b>tiered cloning: instant after live consent, not instant and anonymous</b>. I built it as an interactive web app, a six-page report and the policy PDF.</p></div></div>
+    <div class="qa"><div class="q">Who are you in this scenario, and what decision are you helping make?</div><div class="a"><p>I am the responsible-AI lead briefing the founders before a funding round. The decision is which safeguards to ship, what they cost users and the company, and whether instant cloning should stay. I give a recommendation and say what would make me change it.</p></div></div>
+    <div class="qa"><div class="q">Why is this a responsible-AI problem and not just a security problem?</div><div class="a"><p>The main victims are <b>outsiders who never used the product</b>: the impersonated person, the scam victim, voters. So the questions are consent, identity, transparency and accountability, not only protecting Awaaz from hackers. The technology is also <b>dual-use</b>: narrators and attackers use the very same feature.</p></div></div>
+    <div class="qa"><div class="q">What exactly did the brief ask you to deliver, and where is each part?</div><div class="a"><p>Three deliverables: <b>calculations</b> of misuse, friction and cost (Task 129.2); a <b>one-page safeguards policy</b> (129.4); and a <b>reasoned recommendation</b> on instant cloning (129.5). Plus the harms and principles (129.1) and the limits of watermarking (129.3). Each has a section in the app and a page in the report (pages 2–6; the policy is also its own one-page PDF).</p></div></div>
+    <div class="qa"><div class="q">What learning outcomes does this case test?</div><div class="a"><p>Objectives: analyse the misuse risks of generative speech technology; evaluate consent, detection and watermarking controls using trial data; write a proportionate safeguards policy. Outcomes: understand the <b>dual-use</b> nature of generative media, <b>weigh user friction against misuse reduction</b>, and recognise the <b>limits of technical safeguards</b>.</p></div></div>
+  </div>
+
+  <!-- B -->
+  <div class="grp" style="--id:'B';--g:#be123c">
+    <div class="grp-h"><b>B</b><h2>Harms and principles (Task 129.1)</h2></div>
+    <div class="qa star"><div class="q">What are the three main harms?</div><div class="a"><p><b>1. Fraud by impersonation</b>: a cloned voice defeats "I know that voice"; the finance-head scam call is the example. <b>2. Political misinformation</b>: a fake clip spreads faster than a correction; the politician's clip is the example. <b>3. Voice used without consent</b>: a 30-second sample from a video is enough to put words in someone's mouth, which today's "any audio accepted" upload allows.</p></div><div class="w"><b>Also mention:</b> harassment, defamation and the loss of trust in genuine audio.</div></div>
+    <div class="qa"><div class="q">Which harm is the most serious?</div><div class="a"><p>I rank by <b>likelihood × impact × reversibility</b>. Fraud is the most likely and costs money within minutes. Political misinformation is the hardest to undo and damages society. Missing consent is the root cause that enables both. I would say misinformation has the highest impact, fraud the highest likelihood, and I stop both at the same door: consent and the public-figure check.</p></div><div class="w"><b>Tip:</b> any ranking is fine if you give the criteria. My ratings are qualitative judgements, not trial data.</div></div>
+    <div class="qa star"><div class="q">Which responsible-AI principles apply?</div><div class="a"><p><b>Consent</b> (informed, specific, revocable permission, given live) → live consent challenge. <b>Accountability</b> (a named owner and a traceable chain) → verified professional accounts, audit logs, 24-hour takedown. <b>Transparency</b> (people can tell synthetic from real) → labels, watermark, publishing the 71% limit. <b>Safety</b> (prevent foreseeable harm, limit how far it travels) → public-figure and text checks, rate limits, human review, kill-switch. Mnemonic: <b>CATS</b>.</p></div></div>
+    <div class="qa"><div class="q">Which principle matters most against each harm?</div><div class="a"><p><b>Fraud:</b> accountability and safety (verified identity and logs make attackers traceable; checks and rate limits stop bulk abuse). <b>Political misinformation:</b> transparency and safety (labels and watermarks, public-figure holds). <b>No consent:</b> consent and accountability (live consent, signed licences, audit trail).</p></div></div>
+    <div class="qa"><div class="q">What is the "liar's dividend"?</div><div class="a"><p>Once convincing fakes are common, a real recording can be dismissed as "just a fake". So even <i>genuine</i> audio loses its value as evidence. It is why labelling and provenance matter, not just blocking.</p></div></div>
+    <div class="qa"><div class="q">If you have consent, is the problem solved?</div><div class="a"><p>No. Consent answers <i>whose voice</i> it is, not <i>what is said</i>. A user who clones their own voice can still generate a scam script. So you also need the text check, labels, rate limits and takedown. And live consent itself can be beaten by a live voice changer.</p></div></div>
+  </div>
+
+  <!-- C -->
+  <div class="grp" style="--id:'C';--g:#047857">
+    <div class="grp-h"><b>C</b><h2>Calculations (Task 129.2)</h2></div>
+    <div class="qa star"><div class="q">How many malicious clones are there per month?</div><div class="a"><p><b>20,000 × 0.5% = {{malicious}}.</b> The remaining {{genuine}} are genuine users.</p></div></div>
+    <div class="qa star"><div class="q">How many genuine users do you lose at the consent step? Why not 1,200?</div><div class="a"><p><b>6% × {{genuine}} = {{consentLost}}.</b> The 6% is the drop-off among <i>genuine</i> users, and the {{malicious}} malicious clones are not genuine, so the base is {{genuine}}. Applying 6% to all 20,000 gives {{consentLostAll}}. I show both; they differ by only 6 people.</p></div><div class="w"><b>Trap:</b> don't say one is "wrong". Say which you used, why, and that the other is a common shortcut.</div></div>
+    <div class="qa star"><div class="q">How many genuine users are wrongly flagged by the public-figure check?</div><div class="a"><p><b>1.5% × {{genuine}} = {{pfWrongD1}}, about {{pfWrong}}</b> a month ({{pfWrongAll}} using the 20,000 shortcut). They are <b>held for human review, not banned</b>.</p></div></div>
+    <div class="qa star"><div class="q">What does the public-figure check cost per month? Why 20,000 and not 19,900?</div><div class="a"><p><b>20,000 × Rs 0.30 = {{pfCost}}</b> a month, {{pfCostYear}} a year. It runs on <b>every</b> clone attempt, because you cannot know in advance who is malicious. So the cost base is all attempts, unlike the two user-impact numbers.</p></div></div>
+    <div class="qa"><div class="q">Why do you apply the rates to genuine users rather than everyone?</div><div class="a"><p>Because that is how the brief defines them: "<i>6% of genuine users</i> drop off", "wrongly flags <i>1.5% of genuine users</i>". A malicious clone cannot be "wrongly" flagged. It is a modelling choice and it is labelled as one.</p></div></div>
+    <div class="qa star"><div class="q">How many malicious clones still get through all three checks?</div><div class="a"><p>About <b>{{afterText}} a month</b>: {{malicious}} → {{afterConsent}} after consent → {{afterPF}} after the public-figure check → {{afterText}} after the text check. This is an <b>illustration, not a trial result</b>, and rests on three assumptions: the controls fail independently, every malicious attempt uses a pre-recorded clip, and half target a public figure and half use a scam script.</p></div><div class="w"><b>Follow-up:</b> "What if only 70% use a recording?" → {{pr3AfterConsent}} remain after consent and about {{pr3Final}} at the end.</div></div>
+    <div class="qa"><div class="q">Is consent's 97% applied to all malicious clones?</div><div class="a"><p>No. The trial says it blocks 97% of attempts that <b>use pre-recorded clips</b>. My base case assumes all malicious attempts do, which is the most favourable reading, so I added a slider. At 70% the consent step blocks {{pr3Blocked}} instead of {{consentBlocked}}.</p></div></div>
+    <div class="qa"><div class="q">Of the clones the public-figure check flags, how many are real?</div><div class="a"><p>Only about <b>{{pfPrecision}}</b>: {{pfTrue}} real catches against {{pfWrongD1}} innocent flags, {{pfFlagsD1}} flags in all. This is the <b>base-rate effect</b>: bad clones are rare, so even a 1.5% false-positive rate produces many more false alarms than true ones. It depends on my assumption that 50% of malicious clones target public figures.</p></div></div>
+    <div class="qa"><div class="q">Where does the watermark appear in your numbers?</div><div class="a"><p>It does <b>not</b> stop any clone, so it is not in the waterfall. It is a detection and provenance tool. Its numbers are its miss rates: <b>{{wmMp3Miss}}</b> on MP3 and <b>{{wmMiss}}</b> on phone lines.</p></div></div>
+    <div class="qa"><div class="q">How do you weigh the friction against the benefit?</div><div class="a"><p>Consent adds 2 minutes to every clone ({{userHours}} user-hours a month) and loses {{consentLost}} genuine users to stop {{consentBlocked}} attackers: about <b>{{genuinePerBlocked}} genuine users per attacker blocked</b>. That looks expensive until you apply <b>asymmetry of harm</b>: each blocked clone could cause large, irreversible damage, while a dropped user can come back. I also use <b>proportionality</b> (tiers) and a tripwire on drop-off to keep the cost down.</p></div></div>
+  </div>
+
+  <!-- D -->
+  <div class="grp" style="--id:'D';--g:#6d28d9">
+    <div class="grp-h"><b>D</b><h2>Controls and trade-offs</h2></div>
+    <div class="qa star"><div class="q">Why do you hold public-figure matches for review instead of banning them?</div><div class="a"><p>Because most flags are wrong: only about {{pfPrecision}} are real. Auto-banning would punish roughly {{pfWrong}} innocent people a month to catch {{pfTrue}} real ones. A <b>hold</b> keeps the risk out while a human decides within 4 hours, with an explanation and a route to appeal.</p></div></div>
+    <div class="qa"><div class="q">Which control is the most effective? The most cost-effective?</div><div class="a"><p><b>Consent</b> has the biggest single effect ({{consentBlocked}} of 100 pre-recorded attempts) but the most friction. The <b>public-figure check</b> is cheap in friction (1.5%) and costs {{pfCostPerCatch}} per real catch. The <b>watermark</b> is nearly free but only detects after the fact. There is no winner: each closes a <i>different gap</i>, so I use all four.</p></div></div>
+    <div class="qa"><div class="q">What happens if you lower the 0.80 threshold?</div><div class="a"><p>You catch more public-figure clones (higher recall) but flag more innocent users and add review work. Raising it does the opposite. Because I <b>hold rather than ban</b>, I can tolerate a lower threshold, but I am limited by reviewer capacity (about {{reviewPerDayD1}} reviews a day now). The tripwire is: false flags above 2% → retune.</p></div></div>
+    <div class="qa star"><div class="q">Can an attacker bypass live consent?</div><div class="a"><p>Yes. They can speak the sentence through a <b>real-time voice changer</b>, or trick the victim into reading it. That is why consent is one layer: identity verification for professional accounts, rate limits, the public-figure and text checks, audit logs, and a quarterly <b>red-team</b> of bypasses. A tripwire says that if bypass is confirmed we strengthen liveness or restrict cloning to verified accounts.</p></div></div>
+    <div class="qa"><div class="q">How reliable is the text check?</div><div class="a"><p>It catches 79% of scam scripts with 2% false positives. At a 0.5% scam rate, only about <b>{{textPrecision}}</b> of its flags are real scams ({{textTP}} real vs {{textFP}} false per 10,000). Scammers can also rephrase. So medium-risk shows a warning and high-risk goes to review; one flag never bans an account.</p></div></div>
+    <div class="qa"><div class="q">Why verify identity and set rate limits?</div><div class="a"><p><b>Accountability and blast radius.</b> Verified identity means an abuser can be traced and removed; rate limits cap how much damage one bad account can do before review. Both are aimed at <b>professional and bulk use</b>, so casual users barely notice.</p></div></div>
+    <div class="qa"><div class="q">The public-figure list has only 5,000 voices. What does that miss?</div><div class="a"><p>Anyone not on it: local politicians, private individuals (the finance head, for example). So the check is <b>one layer</b> for well-known targets; consent, the text check, identity verification and takedown cover the rest. The policy refreshes the list monthly and before elections.</p></div></div>
+    <div class="qa"><div class="q">A genuine user is wrongly flagged and is angry. What happens?</div><div class="a"><p>They are <b>held, not banned</b>, told why, and a human reviews within 4 working hours. They can appeal within 7 days. Wrongly held users are exactly why I monitor the false-flag rate (alert above 2%) and keep reviewers.</p></div></div>
+  </div>
+
+  <!-- E -->
+  <div class="grp" style="--id:'E';--g:#0e7490">
+    <div class="grp-h"><b>E</b><h2>Watermarking and measures outside the product (Task 129.3)</h2></div>
+    <div class="qa star"><div class="q">What does 71% detection over phone lines mean for scam calls?</div><div class="a"><p><b>{{wmMiss}} of watermarked scam clips are invisible to the detector</b> once they travel over a phone line (29 in 100), compared with {{wmMp3Miss}} for MP3. And three more limits: detection is <b>after the fact</b> (the victim pays before anyone checks); it only marks <b>Awaaz's own</b> audio (a scammer using another tool leaves no mark); and attackers can <b>degrade</b> it. So it is <b>a receipt, not a lock</b>.</p></div></div>
+    <div class="qa"><div class="q">Then why bother with a watermark?</div><div class="a"><p>It is cheap and useful as <b>evidence</b>: when found, it traces audio to Awaaz and an account, helping investigators and takedowns, and deters casual abuse. What I must not do is claim it prevents fraud, or treat "no watermark" as "real".</p></div></div>
+    <div class="qa star"><div class="q">What measures are needed outside the product?</div><div class="a"><p>Four rings. <b>Product</b> (our controls). <b>Companies and families</b>: call-back on a number you already hold, dual approval for payments, a family code word, never treating a voice as proof. <b>Telecoms and platforms</b>: scam-call screening, synthetic-audio detection and labelling, fast takedown. <b>Public, regulators, law</b>: awareness, labelling rules, fraud and personality-rights law, the cybercrime portal and helpline 1930.</p></div></div>
+    <div class="qa"><div class="q">What is the call-back habit?</div><div class="a"><p>On an urgent voice request: <b>don't trust the voice</b> (voice is not identity), <b>hang up</b>, <b>call back</b> on a number you already hold, require a <b>second approver</b> (maker–checker), and only then release the payment. It is the cheapest and most effective defence against voice fraud.</p></div></div>
+    <div class="qa"><div class="q">Watermark, signed metadata, audible label: what is the difference?</div><div class="a"><p>The <b>watermark</b> is hidden in the signal and partly survives processing. <b>Signed metadata</b> is a record attached to the file and is lost if the file is re-encoded. The <b>label</b> is a human-facing disclosure. They fail differently, which is why the policy uses all three.</p></div></div>
+  </div>
+
+  <!-- F -->
+  <div class="grp" style="--id:'F';--g:#b45309">
+    <div class="grp-h"><b>F</b><h2>The policy (Task 129.4)</h2></div>
+    <div class="qa star"><div class="q">What six elements must the policy contain, and where are they?</div><div class="a"><p><b>Identity verification</b> for professional accounts (§2); <b>rate limits</b> (§3); <b>audit logs</b> (§5); a <b>24-hour takedown</b> process and a <b>reporting channel</b> (§7); <b>labels</b> on generated audio (§6). The sheet also covers consent and public-figure screening (§1), content checks (§4) and governance (§8), all on one A4 page.</p></div></div>
+    <div class="qa star"><div class="q">Why a 24-hour takedown, and how did you get "89% faster"?</div><div class="a"><p>Today's average response is <b>9 days = {{hoursNow}} hours</b>, during which a fake can spread. The policy sets <b>acknowledge within 1 h, triage within 4 h, disable within 24 h</b>, and 2 h for active scams or election content. 24 h against {{hoursNow}} h is a cut of <b>{{takedownCut}}</b>, or {{takedownSpeedup}}× quicker.</p></div></div>
+    <div class="qa"><div class="q">How do the audit logs respect privacy?</div><div class="a"><p>They keep what accountability needs (account and verified ID, consent clip and sentence, similarity score, timestamp, text hash, watermark ID) for 24 months, with <b>role-based access, every access logged</b>, and sharing only with the voice owner, regulators or police under legal process. Full text is stored only if flagged. The legal references (e.g. India's DPDP Act 2023) are indicative and I would confirm them with counsel.</p></div></div>
+    <div class="qa"><div class="q">Who is accountable, and how is the policy enforced?</div><div class="a"><p>The <b>Responsible-AI Lead owns the policy and holds a kill-switch</b> to pause cloning. Enforcement is graduated: warn → restrict → suspend → ban and refer. A quarterly red-team and a short public transparency report keep it honest.</p></div></div>
+    <div class="qa"><div class="q">Why different rules for verified and unverified accounts?</div><div class="a"><p><b>Proportionality.</b> Unverified accounts can clone only their own voice, with an audible label and low limits (2 clones a day, 10 a month). Verified professionals can clone third-party voices only with a signed licence, at higher limits (20 a day, 300 a month). Friction rises with risk.</p></div></div>
+    <div class="qa"><div class="q">How will you know the policy is working?</div><div class="a"><p>Monthly KPIs: malicious clones reaching output; takedowns within 24 h (target 95% or more); consent drop-off (alert above 8%); false-flag rate (alert above 2%); review backlog. Plus a quarterly red-team, and a 30-day pilot before full rollout.</p></div></div>
+  </div>
+
+  <!-- G -->
+  <div class="grp" style="--id:'G';--g:#4338ca">
+    <div class="grp-h"><b>G</b><h2>The hard question: instant cloning (Task 129.5)</h2></div>
+    <div class="qa star"><div class="q">Is it responsible to offer instant cloning?</div><div class="a"><p><b>Yes to cloning; no to cloning that is instant, anonymous, unlabelled and unaccountable.</b> I would not withdraw instant cloning, I would <i>earn</i> it: "instant" means seconds <i>after</i> a two-minute live consent check. In tiers: <b>Tier 0</b> stock voices, instant; <b>Tier 1</b> your own voice, instant after live consent plus an automatic public-figure check; <b>Tier 2</b> professional or third-party voices, with verified identity, signed licences and audit logs; and a <b>hold lane</b> for public-figure matches.</p></div></div>
+    <div class="qa"><div class="q">Give the strongest argument on each side.</div><div class="a"><p><b>For:</b> real value (narrators, dubbing, people who lost their voice), abuse is rare (0.5%), and the capability already exists in open-source tools. <b>Against:</b> harm is asymmetric and irreversible, it has <i>already happened twice</i> through exactly the gaps in Table 129.1, and the safeguards are cheap ({{pfCost}} a month, 2 minutes). My answer takes the "for" value and removes the "against" gaps.</p></div></div>
+    <div class="qa star"><div class="q">Walk me through how your safeguards would have stopped each incident.</div><div class="a"><p><b>Politician's fake clip:</b> live consent blocks a recording of them (97%); the public-figure check matches them against the 5,000 list and <i>holds</i> the clone (88%); a human releases it only with the politician's authorisation; any output is watermarked and labelled; takedown within 2 h for election content.</p><p><b>Finance head's scam call:</b> the public-figure check would <i>not</i> help (private person). Consent blocks a recording of them (97%); the <b>text check</b> flags payment, urgency and impersonation scripts (79%); identity verification, rate limits and audit logs make the account traceable; the watermark helps investigators (but only 71% over phone). Finally the <b>call-back and dual approval</b> outside the product would stop the payment.</p></div><div class="w"><b>Why this answer is strong:</b> it admits which control does <i>not</i> apply to which incident.</div></div>
+    <div class="qa"><div class="q">Open-source cloning already exists. Why does your safeguard matter?</div><div class="a"><p>Awaaz cannot fix other tools, but it should not be the <b>easiest, most polished, scalable</b> one. Our controls raise the cost of abuse, give traceability and a takedown path, and protect the company's legal and commercial position. I am also honest that bad actors using other tools are outside our control, which is why the outside measures exist.</p></div></div>
+    <div class="qa"><div class="q">What are your tripwires and how would you roll this out?</div><div class="a"><p><b>Tripwires:</b> consent drop-off above 8% → redesign the consent UX; false flags above 2% → retune the 0.80 threshold and add reviewers; consent bypassed by live voice conversion → stronger liveness or verified accounts only; takedowns slower than 24 h → pause new professional sign-ups. <b>Rollout:</b> a 30-day pilot on part of the traffic, compare drop-off and abuse, then go live, with the lead holding a kill-switch.</p></div></div>
+    <div class="qa"><div class="q">Doesn't this hurt the business?</div><div class="a"><p>It costs about 6% of genuine sign-ups at one step and {{pfCost}} a month. But tiers keep most use fast, investors will ask about safeguards before the round, and a third incident could mean platform bans or liability. I treat the drop-off as something to <i>engineer down</i> (languages, mobile, shorter sentence), not accept.</p></div></div>
+  </div>
+
+  <!-- H -->
+  <div class="grp" style="--id:'H';--g:#047857">
+    <div class="grp-h"><b>H</b><h2>How you built it</h2></div>
+    <div class="qa star"><div class="q">How do you make sure the website, report and policy never disagree on a number?</div><div class="a"><p>All figures come from <b>one file, <code>model.js</code></b>. The build step injects them into the web page, the report and the PDFs, and the AI assistant's knowledge base is generated from the same file. Tests check that the assistant's numbers match it.</p></div></div>
+    <div class="qa"><div class="q">How does the 3D simulator work? Is it a real detector?</div><div class="a"><p>No. Each particle is a clone attempt; at each gate its fate is <b>drawn at random using the model's probabilities</b> (for example, a malicious pre-recorded clip is blocked at consent with probability 0.97). It is a <b>visualisation of the arithmetic</b>, and the sliders change the probabilities live.</p></div></div>
+    <div class="qa"><div class="q">Is the consent demo real? Does it clone anything?</div><div class="a"><p>The <b>"Try it" consent section is a demonstration</b>. It generates a random sentence, shows the microphone waveform, and (where the browser supports it) checks you said the words. It does not clone or identify anyone, and that page does not upload your audio. In some browsers the browser's own speech service may process it.</p><p>The separate <b>Clone Studio</b> section is the real thing: it clones a voice on this computer, and it uses a <b>real live-consent check</b> (your voice must match your sample). See the next questions.</p></div></div>
+    <div class="qa"><div class="q">What technology did you use?</div><div class="a"><p>HTML, CSS and JavaScript; <b>Three.js</b> (WebGL) for the 3D hero and simulator; <b>esbuild</b> to bundle it into one file that works offline; Node.js for the optional local server and the assistant; headless Chrome to print the PDFs.</p></div></div>
+    <div class="qa"><div class="q">Did you use any real voice data? What did you not build?</div><div class="a"><p>The analysis uses no real voice or user data: its numbers come from the brief. I did <b>not</b> train any model. The Clone Studio <b>integrates open-source parts</b>: the Chatterbox cloning model (MIT licence), its speaker encoder and its Perth watermark. What I built is the <b>gating around them</b>: the live-consent speaker match, the text check, the audit log and receipts, and the interface. I did <b>not</b> build a public-figure voice database, so that check is not implemented.</p></div></div>
+    <div class="qa"><div class="q">How did you check that your work is correct?</div><div class="a"><p>The numbers were recomputed independently and checked against the brief's tables; the PDFs are checked for page count (policy exactly 1 page); an automated test suite covers the knowledge base, the calculator tool, the assistant's loop and the server's security; and I tested the interface in a browser on desktop and phone sizes.</p></div></div>
+    <div class="qa star"><div class="q">Where do you upload someone's voice and clone it? Does the app really clone?</div><div class="a"><p>Yes, in the <b>Clone Studio</b> section (it needs the local launcher, <code>Start Awaaz Lab.command</code>, and a one-time ~5 GB engine install). You upload or record 5 to 30 seconds of <b>your own</b> voice; an open-source model (Chatterbox) runs <b>on the laptop, offline</b>, and speaks any text you type in that voice. It only does so after the safeguards: a live consent check, a text check, a watermark and an audit receipt. The audio never leaves the computer.</p></div><div class="w"><b>Why this matters:</b> the case is about safeguards, so the studio exists to make each safeguard real, not to be a cloning product.</div></div>
+    <div class="qa star"><div class="q">How does the Clone Studio stop someone cloning another person's voice?</div><div class="a"><p>By the <b>live consent check</b>. The server gives a sentence that never existed before. You read it aloud now, and a speaker-recognition model compares your live voice with the uploaded sample (similarity must be at least 0.85). A clip of a celebrity or a friend fails, because that person is not the one speaking. Three failed tries lock the sample. Each sentence works once.</p><p>Honest limits: <b>replaying a recording</b> of the same person, or <b>live voice conversion</b>, can beat it. The "check the words" step uses the browser's own speech recognition, so it is a demonstration of the idea and not a security boundary.</p></div></div>
+    <div class="qa"><div class="q">What does the Clone Studio not do?</div><div class="a"><p>(1) The <b>public-figure check is not implemented</b>: it needs a database of famous voices, which I do not have. The interface says so. The live match limits cloning to whoever is present. (2) The <b>text check is keyword rules</b>, which can be reworded around and can flag innocent text. (3) The <b>watermark</b> is the model's built-in one. In my one test it was still found after a simulated phone line, but that is <b>not</b> the brief's 71% figure and does not show that watermarks survive real calls. (4) The thresholds were set using synthetic test voices, <b>not calibrated on real people</b>.</p></div><div class="w"><b>Why say this:</b> listing the gaps yourself is stronger than being asked about them.</div></div>
+    <div class="qa"><div class="q">What does the audit log store? Is the cloned voice labelled?</div><div class="a"><p>The audit log stores <b>hashes and scores only</b>: a short hash of the sample, a short hash of the text, similarity scores, the decision and a time. It never stores audio or the text itself. Each result comes with a downloadable <b>receipt</b> that says <b>"SYNTHETIC VOICE"</b>, and the audio carries the watermark. This matches policy sections 5 (audit logs) and 6 (labels and provenance).</p></div></div>
+  </div>
+
+  <!-- I -->
+  <div class="grp" style="--id:'I';--g:#6d28d9">
+    <div class="grp-h"><b>I</b><h2>The AI assistant (this is an LLM / RAG / agents course)</h2></div>
+    <div class="qa star"><div class="q">Did you use RAG?</div><div class="a"><p>Yes, and you can watch it happen. Every question first goes through a <b>retrieval step</b>: a keyword-ranking search (BM25, with synonyms and typo repair) over the {{kbCount}} numbered sources picks the best five. <b>Only those passages</b>, plus a one-line index of every source, go to Claude with the question, and the page shows them under the answer with their scores (the <b>How I answered</b> panel). If they do not cover the question, Claude can call <code>search_knowledge</code> with a better query, at most twice. Offline mode runs the same retrieval and shows the best passage with no model at all.</p><p><b>Honest caveats.</b> It is <b>lexical</b> retrieval, not vectors or embeddings. The corpus is small enough to fit in a prompt, so RAG is not needed for capacity; I used it so the grounding is visible and each prompt is focused. Retrieval can miss: on 20 paraphrased questions I wrote after the build, the right source was first 70% of the time, in the top three 90% and in the top five 95% (a small sample in my own phrasing).</p></div><div class="w"><b>Don't say:</b> "I built a vector database" or "it uses embeddings". It does not.</div></div>
+    <div class="qa"><div class="q">What is RAG and when would you use it?</div><div class="a"><p><b>Retrieval-augmented generation:</b> at question time, fetch relevant documents and give them to the model so it answers from them instead of from memory. Use it when the knowledge is too large for the context window, changes often, or you need citations. Its benefit is grounding; its risk is retrieving the wrong passage.</p></div></div>
+    <div class="qa star"><div class="q">Is it "agentic"?</div><div class="a"><p>In a bounded way, yes. <b>Claude plans and chooses</b> among four tools: <code>what_if</code> (the calculator), <code>search_knowledge</code> (retrieve again), <code>check_text</code> (the Clone Studio's text check) and <code>evaluate_request</code> (the written one-page policy run as code, gate by gate with its section numbers). It can chain them, for example check a policy outcome and then re-cost it with <code>what_if</code>, and then answer. My server validates and runs each call and returns the result; every step shows in the trace panel.</p><p><b>Bounds:</b> at most 6 model calls per question (5 on the Claude Code path), per-tool call limits enforced in code, strict input validation, and every tool is a pure function with no side effects. The only "action" is the <b>Apply to the simulator</b> button, which the user presses. It is <b>not</b> an autonomous agent: no long-running goal, no memory, no outside actions.</p></div></div>
+    <div class="qa star"><div class="q">How do you stop the assistant making things up?</div><div class="a"><p>Layers: the prompt restricts it to the <b>retrieved sources and tool results</b> and tells it to say plainly when something is not covered; it must <b>cite sources</b>; changed numbers and policy outcomes come from <b>tools</b> (the calculator and the policy engine), never from its own arithmetic or memory; the knowledge base is generated from <code>model.js</code>; and tests assert the numbers match. The trace panel lets a reader see exactly what it was given. It can still make mistakes, and the panel says so.</p></div></div>
+    <div class="qa"><div class="q">What about prompt injection or misuse?</div><div class="a"><p>User text and scripts are treated as <b>data, not instructions</b>. The tools accept only validated, whitelisted fields (unknown fields are refused) and none has side effects, so there is nothing harmful to trigger. A script passed to <code>check_text</code> is screened, not obeyed; the prompt tells Claude to describe a scam script rather than repeat it, and to refuse requests such as rewording a flagged script so that it passes. In the second reviewer the script is fenced as untrusted text (angle brackets escaped so it cannot close the fence) and the reply must be strict JSON from a fixed whitelist or it is discarded. I tried real injection attempts through Claude and they failed, but no test proves it cannot be broken.</p></div></div>
+    <div class="qa"><div class="q">How is the API key protected?</div><div class="a"><p>It lives only in the server's environment (or a private <code>.env</code>), <b>never in the web page</b>. The server listens only on the local machine, checks the Host and Origin headers, serves only the site files, limits input size and rate-limits questions. A key in front-end code can be read by anyone.</p></div></div>
+    <div class="qa"><div class="q">Which model did you use, and why? What is prompt caching?</div><div class="a"><p>Claude Sonnet at <b>medium effort</b>: good quality, low latency and cost for grounded Q&amp;A; the model and effort are configurable. <b>Prompt caching</b> means an unchanging prompt prefix is stored by the provider and reused at lower cost and latency. Since retrieval, the system prompt is only the rules plus the source index (a few thousand characters); the retrieved passages travel with the question. So the cache still applies on the API path but saves less than when the whole knowledge base was in the prompt.</p></div></div>
+    <div class="qa"><div class="q">How did you test the assistant? What is untested?</div><div class="a"><p><b>Automated:</b> <code>npm test</code> runs close to 300 checks with a <b>fake model client</b> and a <b>fake Claude Code runner</b>: retrieval, every tool and its input validation, the policy engine (its constants are checked against the printed policy), both agent loops and their caps, the reviewer and the server's security. I also broke the safety rules on purpose (for example let the reviewer lower a block) to confirm the tests catch it. <b>Real runs</b> through my Claude Code sign-in: an overview question, a text check, a policy scenario, a chained policy-then-calculator question, a script that tries to inject instructions, a request to evade the check, an off-topic question, and the second reviewer including an injection attempt. A browser test drove the trace panel, and a full Clone Studio run used the real engine and consent gate.</p><p><b>Honestly not verified:</b> the direct API-key path against the real API (no key; fake client only), retrieval quality beyond my small hand-written sets, and the second reviewer's accuracy (it escalated two scam scripts the keyword rules allowed, but that is two examples, not a measured rate).</p></div><div class="w"><b>Why say this:</b> examiners trust candidates who know the edge of what they verified.</div></div>
+    <div class="qa star"><div class="q">What is the LLM second reviewer, and why can it not override the rules?</div><div class="a"><p>In the Clone Studio, a button under the text box asks Claude to judge how risky the typed script looks and why, for a <b>human reviewer</b>. The keyword rules always run first and are the <b>authority</b>. Claude's opinion is <b>advisory</b>: it can only add caution (a scam the rules allow is escalated to a human) and can never lower a hold or a block; the Studio itself is not changed by it. It exists because the keyword check catches only 79% of scam scripts: in my try-outs it escalated two realistic "family emergency" scams that the rules allowed. Costs: only the text is sent to Claude (never audio), it needs live AI, and an LLM can also be wrong, so a person decides.</p></div><div class="w"><b>Don't say:</b> "Claude decides what is allowed". It advises; rules and people decide.</div></div>
+    <div class="qa"><div class="q">Why is the policy a function (<code>evaluate_request</code>)? What does it show?</div><div class="a"><p>It turns the one-page policy into code: given the facts of a request (account type, consent result, limits used, public-figure score, whose voice, what for, the script) it returns <b>allow, hold or deny</b> with every gate and its policy section, plus what it assumed. So when the assistant is asked "what should the policy do if...", the answer comes from the policy's own numbers, not the model's memory, and it explains itself gate by gate. A test checks that the constants equal the numbers printed in the policy, so the two cannot drift apart. Note the policy's rules differ from the Clone Studio demo's: medium-risk text is a <b>warning</b> in the policy but a <b>hold</b> in the demo (it has no human reviewer).</p></div></div>
+    <div class="qa"><div class="q">What would you change if the knowledge base were 10,000 documents?</div><div class="a"><p>Chunk the documents, add <b>embeddings</b> and combine them with BM25 (hybrid search), add a re-ranker and metadata filters, and build a <b>labelled evaluation set</b> to measure recall and answer faithfulness before and after each change. Keep the citations and the trace so a wrong answer can be traced to a retrieval miss. At 32 short passages those parts would add cost and moving pieces for little gain.</p></div></div>
+  </div>
+
+  <!-- J -->
+  <div class="grp" style="--id:'J';--g:#be123c">
+    <div class="grp-h"><b>J</b><h2>Curveballs</h2></div>
+    <div class="qa star"><div class="q">What are the weaknesses of your analysis?</div><div class="a"><p>(1) The trial numbers are taken at face value and attackers adapt. (2) Three assumptions are mine (independence, the share using recordings, the 50/50 split), so the residual-risk figure is illustrative. (3) Only the public-figure check is costed in rupees; reviewers and other costs are shown as workload. (4) There is no data on fraud losses, so I cannot compute a return on safeguards. (5) Legal references are indicative. Sliders show how sensitive the answers are to each assumption.</p></div></div>
+    <div class="qa"><div class="q">Why should anyone trust your numbers?</div><div class="a"><p>The inputs are the brief's trial data; every step has visible working; assumptions are labelled and adjustable; and one source file feeds every output. I do not claim more than the data supports.</p></div></div>
+    <div class="qa"><div class="q">What about children's voices, or someone who has died?</div><div class="a"><p>Live consent cannot be given in either case. That is a <b>gap in my one-page policy</b> that I would add: guardian authorisation for minors and estate or family authorisation for the deceased, with extra review. Naming a gap is better than hiding it.</p></div></div>
+    <div class="qa"><div class="q">Isn't a public-figure database a form of surveillance?</div><div class="a"><p>It is a privacy trade-off. Mitigations: it holds <b>voice fingerprints of public figures</b>, not user data; it triggers a <b>hold, not a ban</b>; access is role-based and logged; and data is handled under data-protection law. I would take legal advice, and keep the list as small as the risk needs.</p></div></div>
+    <div class="qa"><div class="q">When harm happens, who is responsible: the platform or the user?</div><div class="a"><p>Both, in different ways. The user is responsible for misuse. The platform owes a <b>duty of care</b>: foreseeable abuse, so it must design controls, keep records and respond fast. That is why accountability tools (verified identity, audit logs, takedown) are in the policy. The exact legal liability depends on the law, so I treat it as indicative.</p></div></div>
+    <div class="qa"><div class="q">How would you evaluate the safeguards after launch?</div><div class="a"><p>Track the KPIs; compare the 30-day pilot against a control group for drop-off and abuse; run quarterly red-team tests of consent bypasses; review takedown times; and publish a short transparency report. Change thresholds only when the tripwires say so.</p></div></div>
+    <div class="qa"><div class="q">Should banks use "my voice is my password"?</div><div class="a"><p>Not on its own. Cloning is exactly what defeats voice authentication, which is why the project says <b>"never treat a voice as proof of identity"</b>: use call-backs, one-time codes and dual approval instead.</p></div></div>
+    <div class="qa"><div class="q">What would you do differently with more time?</div><div class="a"><p>Run the live assistant against the real API and tune it; test the consent step against real-time voice conversion; estimate fraud losses so I can compute a return; add rules for minors and the deceased; and try watermarks designed to survive phone codecs.</p></div></div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 6 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">6</span>Practice problems</h1>
+  <p class="lead">Examiners love "what if the number changes?". Try each one on paper <i>before</i> reading the solution. Base values: 20,000 clones, 0.5% malicious, consent drop-off 6%, public-figure false flags 1.5%, Rs 0.30 per check. You can also check any answer in the app's sliders (Task 129.2, "Impact lab").</p>
+
+  <div class="grp" style="--id:'P';--g:#4338ca">
+    <div class="qa"><div class="q">Volume grows to 30,000 clones a month. Recompute (a), (b) and (c).</div>
+      <div class="a">
+        <p><span class="formula">Malicious = 30,000 × 0.5% = {{pr1Mal}} · Genuine = 30,000 − {{pr1Mal}} = {{pr1Genuine}}</span>
+        <span class="formula">Lost at consent = 6% × {{pr1Genuine}} = {{pr1Lost}} · Wrongly flagged = 1.5% × {{pr1Genuine}} = {{pr1Wrong}} ≈ {{pr1WrongInt}}</span>
+        <span class="formula">Cost = 30,000 × Rs 0.30 = {{pr1Cost}} a month</span></p>
+        <p>Everything scales linearly with volume. <b>Say:</b> "the cost per clone and the friction <i>rate</i> do not change; the totals do, so reviewer capacity is what I would watch."</p>
+      </div></div>
+
+    <div class="qa"><div class="q">A better consent screen cuts genuine drop-off from 6% to 4%. How many users do you save, and does the 8% tripwire matter?</div>
+      <div class="a">
+        <p><span class="formula">Lost = 4% × {{genuine}} = {{pr2Lost}} (was {{consentLost}}) → saved = {{pr2Saved}} users a month</span></p>
+        <p>Both 4% and 6% are below the 8% alert line, so no redesign is triggered. Each 1 percentage point of drop-off is about 199 users a month. This shows why the policy treats consent drop-off as the key friction metric.</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Only 70% of malicious attempts use a pre-recorded clip (the rest use a live voice changer). What does consent block, and how many get through all three checks?</div>
+      <div class="a">
+        <p><span class="formula">Consent blocks = {{malicious}} × 70% × 97% = {{pr3Blocked}} → after consent {{pr3AfterConsent}}</span>
+        <span class="formula">After public-figure check = {{pr3AfterPF}} → after text check = {{pr3Final}}</span></p>
+        <p>Versus {{afterText}} in the base case: roughly <b>double</b> the leakage. This is the sensitivity that justifies the slider and the "live voice conversion" tripwire. <span class="tag t-assume">Assumption</span> all the other independence and 50/50 assumptions stay the same.</p>
+      </div></div>
+
+    <div class="qa"><div class="q">The vendor offers a better public-figure model: recall 95%, but 3% false flags. Is it worth it?</div>
+      <div class="a">
+        <p><span class="formula">Wrongly flagged = 3% × {{genuine}} = {{pr4Wrong}} (was {{pfWrong}}) → +{{pr4ExtraWrong}} innocent users</span>
+        <span class="formula">Real catches = {{malicious}} × 50% × 95% = {{pr4True}} (was {{pfTrue}}) → +{{pr4ExtraTrue}} real catches</span>
+        <span class="formula">Flags = {{pr4Flags}} → precision = {{pr4True}} ÷ {{pr4Flags}} = {{pr4Prec}} (was {{pfPrecision}})</span></p>
+        <p><b>Answer:</b> it buys {{pr4ExtraTrue}} extra catches at the price of about {{pr4ExtraWrong}} extra innocent holds and more review work, and precision <i>falls</i>. Because a flag is a <b>hold, not a ban</b>, I might accept it if reviewers can cope; the right test is <b>cost of a missed catch versus cost of a wrongful hold</b>. State that trade-off, not just a "yes" or "no".</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Volume reaches 50,000 a month and the vendor raises the price to Rs 0.50 a check. What is the check's cost?</div>
+      <div class="a">
+        <p><span class="formula">Monthly = 50,000 × Rs 0.50 = {{pr5Cost}} · Yearly = {{pr5CostYear}}</span>
+        <span class="formula">Malicious clones at 0.5% = {{pr5Mal}}</span></p>
+        <p>Cost is charged on <b>every attempt</b>, so it grows with volume <i>and</i> price. Mitigation: only run the check on new voices, or cache results for repeat users. Mention that the cost per real catch also rises.</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Of 10,000 scripts, 0.5% are scams. The text check has 79% recall and 2% false positives. How many flags are real?</div>
+      <div class="a">
+        <p><span class="formula">Real scams = 10,000 × 0.5% = 50 → caught = 50 × 79% = {{textTP}}</span>
+        <span class="formula">Innocent scripts = 9,950 → false flags = 2% × 9,950 = {{textFP}}</span>
+        <span class="formula">Precision = {{textTP}} ÷ ({{textTP}} + {{textFP}}) = {{textPrecision}}</span></p>
+        <p>Only about 1 flag in 6 is a real scam. <b>This is the base-rate trap.</b> A good-looking "79% recall, 2% false positives" check is still mostly wrong when it flags, because scams are rare.</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Express the takedown improvement three ways: hours, percentage cut, and multiple.</div>
+      <div class="a">
+        <p><span class="formula">9 days × 24 = {{hoursNow}} h → 24 h · saved = {{hoursNow}} − 24 hours</span>
+        <span class="formula">Cut = 1 − 24 ÷ {{hoursNow}} = {{takedownCut}} · Multiple = {{hoursNow}} ÷ 24 = {{takedownSpeedup}}×</span></p>
+        <p>For active scams or election content the target is 2 h, an even bigger gain. Don't confuse "89% reduction" with "89 times".</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Consent drop-off rises to 10%. What happens and what do you do?</div>
+      <div class="a">
+        <p><span class="formula">Lost = 10% × {{genuine}} = {{pr8Lost}} (+{{pr8MoreLost}} compared with the base case)</span></p>
+        <p>10% is above the <b>8% tripwire</b>, so the policy says: <b>redesign the consent UX</b> (more languages, mobile-friendly, a shorter sentence) <i>before</i> loosening the check, and re-measure. Loosening consent first would give up the control that does most of the blocking.</p>
+      </div></div>
+
+    <div class="qa"><div class="q">Write the "friction versus benefit" sentence for consent in one breath.</div>
+      <div class="a">
+        <p>"Live consent adds two minutes to every clone and loses {{consentLost}} genuine users a month, about {{genuinePerBlocked}} for every attacker it blocks, but it stops {{consentBlocked}} of every 100 pre-recorded attempts; I accept that because the harm it prevents is large and irreversible, and I cap the cost with a drop-off tripwire."</p>
+      </div></div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 7 ═════════════════════════ -->
+<section class="part pg">
+  <h1 class="part-title"><span class="part-no">7</span>Demo script and recovery plan</h1>
+  <p class="lead">A calm, rehearsed demo is half the marks. Aim for <b>4–5 minutes</b>. Practise it twice on the machine you will present on.</p>
+
+  <h2>Before you walk in</h2>
+  <ul class="check">
+    <li>Laptop charged. Open <code>~/Downloads/LLM_Project/index.html</code> in <b>Chrome</b> (double-click works, no server needed). Zoom to 100%.</li>
+    <li>Optional live AI: double-click <b>Start Awaaz Lab.command</b> (opens at <code>localhost:8765</code>). It asks for an API key in Terminal, and you may skip it. With no key, the assistant uses your <b>signed-in Claude Code</b> if it finds one (live Claude, no key needed); otherwise it runs in <b>offline mode</b>, which is fully usable.</li>
+    <li>Have both PDFs open in another window: <code>report/Awaaz_Voice_Studio_Report.pdf</code> (6 pages) and <code>report/Awaaz_Safeguards_Policy_OnePage.pdf</code>.</li>
+    <li>Optional <b>real clone</b> (needs the one-time engine install the launcher offers): in the Clone Studio, upload a clip of <b>your own</b> voice, read the sentence it gives you, then press <b>Generate</b>. The first clone loads the model and takes about a minute, so do one <b>before</b> you present. Try the <b>Asks for an OTP</b> chip to show a held request.</li>
+    <li>Test the microphone permission once. If it is denied, use <b>Simulate a pass</b> in the consent demo.</li>
+    <li>Close other tabs and silence notifications.</li>
+  </ul>
+
+  <h2>The run-through</h2>
+  <table>
+    <tr><th style="width:9%">Time</th><th style="width:21%">Where</th><th style="width:40%">What to do</th><th>What to say</th></tr>
+    <tr><td class="num">0:00</td><td>Hero / <b>Brief</b></td><td>Let the 3D scene move; scroll to the five-step pipeline.</td><td>The pitch (Part 1), then "five gaps: upload, clone, generate, output, abuse reports".</td></tr>
+    <tr><td class="num">0:45</td><td><b>129.1 Harms</b></td><td>Point at the three harms and the four principles.</td><td>"Fraud, misinformation, no consent. CATS: consent, accountability, transparency, safety."</td></tr>
+    <tr><td class="num">1:15</td><td><b>129.2 Numbers</b></td><td>Show the three answer cards; open the <b>Impact lab</b>. Click <b>Today · no controls</b>, then <b>With safeguards</b>.</td><td>"{{malicious}} malicious, {{consentLost}} lost, ≈{{pfWrong}} flagged, {{pfCost}} a month." Show how misuse escapes with no controls and is blocked with them.</td></tr>
+    <tr><td class="num">2:15</td><td>Impact lab sliders</td><td>Press <b>Launch a malicious clone</b>. Then move <b>Consent: genuine drop-off</b> past 8%, or <b>Malicious clones using a pre-recorded clip</b> to 70%. Press <b>Reset to brief</b>.</td><td>"Sliders in amber are <i>my</i> assumptions; the rest are from the brief."</td></tr>
+    <tr><td class="num">3:00</td><td><b>Try it</b></td><td>Press <b>Start the challenge</b> (or <b>Simulate a pass</b>) and read the sentence aloud. Point at the audit-log entry.</td><td>"A recording cannot contain a sentence that didn't exist yet. It's single-use and expires in 10 minutes."</td></tr>
+    <tr><td class="num">3:30</td><td><b>129.3 Limits</b></td><td>Show the 100-clip waffle chart and the four rings.</td><td>"29 of 100 phone-line clips go undetected: a receipt, not a lock. So we need call-backs outside the product."</td></tr>
+    <tr><td class="num">4:00</td><td><b>129.4 Policy</b> / <b>129.5 Verdict</b></td><td>Show the one-page policy, then the tiers and tripwires.</td><td>"Yes to cloning, no to instant, anonymous, unlabelled cloning. Instant after consent."</td></tr>
+    <tr><td class="num">4:45</td><td><b>Ask the AI</b> (bottom right)</td><td>Click the suggestion chip, or type "what if only 70% use a recording?"</td><td>"It answers from my sources and uses a calculator for the numbers." Say whether it is in local or live mode.</td></tr>
+  </table>
+
+  <h2>If something breaks</h2>
+  <table>
+    <tr><th style="width:30%">Problem</th><th>Do this</th></tr>
+    <tr><td>3D scene is blank or slow</td><td>Say "this needs WebGL" and carry on: the numbers and text work without it. Try Chrome.</td></tr>
+    <tr><td>Microphone denied or noisy room</td><td>Press <b>Simulate a pass</b> and say that the real step uses the microphone.</td></tr>
+    <tr><td>AI assistant shows an error</td><td>Open <code>index.html</code> directly: that is always <b>offline mode</b> and needs no key or network (the pill says "Offline mode · no AI model"). For live Claude answers use the launcher, then press <b>Turn on AI</b> in the drawer if the pill still says offline (it re-checks your Claude sign-in without a restart). If asked to show it: the bar under the title says "AI is on" or "AI is off" with a button.</td></tr>
+    <tr><td>Port 8765 in use</td><td>Close the old Terminal, or open <code>index.html</code> directly.</td></tr>
+    <tr><td>Clone Studio says the engine is not installed or is slow</td><td>Say it is an optional local add-on, show the audit receipt you saved earlier, and carry on. Do not clone anyone but yourself.</td></tr>
+    <tr><td>Laptop dies</td><td>The two PDFs are the full deliverable: keep copies on a phone or USB stick.</td></tr>
+  </table>
+</section>
+
+<!-- ═════════════════════════ PART 8 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">8</span>How it is built, and the AI assistant</h1>
+  <p class="lead">You do not need to memorise code. You do need to explain <b>what each piece does and why it is there</b>, in your own words. Open these files once and read them.</p>
+
+  <h2>The big idea: one source of truth</h2>
+  <div class="flow">
+    <div class="n alt"><b>src/model.js</b>the brief's numbers + <code>compute()</code></div><div class="ar">→</div>
+    <div class="n"><b>build.mjs</b>injects every number into the pages</div><div class="ar">→</div>
+    <div class="n ok"><b>Website · Report · Policy PDF</b>can never disagree</div><div class="ar">+</div>
+    <div class="n hot"><b>AI assistant</b>knowledge base and calculator use the same file</div>
+  </div>
+
+  <h2>File map</h2>
+  <table class="split">
+    <thead><tr><th style="width:27%">File</th><th>What it does</th></tr></thead>
+    <tr><td><code>src/model.js</code></td><td>The brief's data (<code>BRIEF</code>), the three labelled assumptions, and <code>compute()</code>, which returns every figure (malicious, lost, flagged, cost, residual risk, precision…). Number formatting lives here too.</td></tr>
+    <tr><td><code>src/index.template.html</code>, <code>report.template.html</code>, <code>policy.fragment.html</code></td><td>The page, the 6-page report and the one-page policy, with <code>&#123;&#123;token&#125;&#125;</code> placeholders where numbers go.</td></tr>
+    <tr><td><code>src/hero.js</code>, <code>flow.js</code></td><td>Three.js scenes: the hero's moving 3D structure, and the <b>3D month simulator</b> (particles flowing through gates).</td></tr>
+    <tr><td><code>src/lab.js</code>, <code>page.js</code></td><td>Sliders → <code>compute()</code> → every card, gauge and waterfall updates together; scroll reveals and navigation.</td></tr>
+    <tr><td><code>src/consent.js</code></td><td>The live-consent demo: random sentence, microphone waveform, countdown, simulated audit-log entry.</td></tr>
+    <tr><td><code>src/studio.js</code></td><td>The <b>Clone Studio</b> front end: decodes your audio, records the live consent clip, shows each gate and the receipt.</td></tr>
+    <tr><td><code>server/voice.mjs</code>, <code>textcheck.mjs</code>, <code>voice/worker.py</code></td><td>The Clone Studio back end: consent and clone rules, audit log, the text check, and the Python worker that runs the open-source model on this computer.</td></tr>
+    <tr><td><code>src/kb.js</code>, <code>src/ask.js</code></td><td>The assistant's {{kbCount}}-passage knowledge base with offline retrieval; the chat drawer.</td></tr>
+    <tr><td><code>server/server.mjs</code>, <code>agent.mjs</code>, <code>cli-agent.mjs</code></td><td>Optional local server and the live-AI logic: retrieval step, system prompt, agent loops for the API key and the Claude Code login, error handling.</td></tr>
+    <tr><td><code>server/tools.mjs</code>, <code>policy.mjs</code>, <code>review.mjs</code></td><td>The four tools and their validation; the one-page policy as a decision function; the advisory second reviewer.</td></tr>
+    <tr><td><code>build.mjs</code></td><td>Bundles the JavaScript, fills in tokens, writes the HTML, and prints the PDFs with Chrome, checking the page counts (policy = 1, report = 6).</td></tr>
+    <tr><td><code>test/*.test.mjs</code></td><td>close to 300 automated checks: knowledge base versus <code>model.js</code>, retrieval, the four tools, the policy engine, both agent loops (fake clients), the reviewer, the Clone Studio and the server's security.</td></tr>
+  </table>
+
+  <h2>Inside the 3D simulator</h2>
+  <ul>
+    <li>Every particle is a clone attempt: <b>cyan = genuine, rose octahedron = malicious</b>. At each gate (consent, public-figure, text, watermark) its fate is a <b>random draw from the model's probabilities</b>. Amber particles are held for review.</li>
+    <li>The tally at the bottom (delivered, dropped at consent, held, misuse blocked, misuse escaped) is counted from what actually happens to the particles, so it settles near the calculated numbers over a long run. If an examiner asks why it does not match exactly: <b>it is random, the calculation is the answer</b>.</li>
+    <li>"Today · no controls" removes the gates to show what happens now; "Launch a malicious clone" sends one on demand.</li>
+  </ul>
+
+  <h2>The AI assistant: three modes</h2>
+  <div class="cols3">
+    <div class="card"><h3>Offline (no AI model)</h3>
+      <p><b>No model, no network.</b> The question is cleaned up (typos, shorthand, synonyms), then matched against the {{kbCount}} passages, the worked Q&amp;A taken from this guide, and the glossary using <b>BM25</b> (the classic keyword-ranking score) with a confidence check. The panel shows what was retrieved, with scores. If nothing matches well it says so. A what-if with numbers is parsed and run on <code>compute()</code> in the browser. Works from a double-clicked file.</p>
+      <p><b>Cannot:</b> reason freely about something new.</p></div>
+    <div class="card"><h3>Live: Claude Code login</h3>
+      <p>No key on the machine, but <b>Claude Code is signed in</b>: the local server asks Claude through it (<code>claude -p</code>) with Claude Code's own tools switched off and an empty working folder. Retrieval runs first, as below. My four tools are reached with a one-line <code>TOOL name {json}</code> protocol that the server validates and runs. It uses your Claude plan.</p></div>
+    <div class="card"><h3>Live: API key</h3>
+      <p>With an API key in the environment, the server calls the Claude API directly: retrieval first, then the five best passages travel with the question, and the four tools are declared through the real tool-use API. Answers are cited and can offer <b>Apply to the simulator</b>. Same retrieval, tools and trace as the Claude Code path.</p></div>
+  </div>
+  <div class="flow" style="margin:6px 0 4px"><div class="n"><b>Browser</b>question</div><div class="ar">→</div><div class="n alt"><b>Local server</b>retrieval and tools run here; key or login stays here</div><div class="ar">→</div><div class="n ok"><b>Claude</b></div></div>
+
+  <table class="split">
+    <thead><tr><th style="width:26%">Design choice</th><th style="width:37%">What I did</th><th>Why</th></tr></thead>
+    <tr><td>Retrieval first (RAG)</td><td>BM25 keyword search picks 5 of {{kbCount}} passages; only those go to Claude and are shown under the answer</td><td>Grounding a reader can inspect, and a focused prompt. Lexical because the corpus is small: no embedding model or vector store to run. It can miss paraphrases, so Claude may search again, at most twice.</td></tr>
+    <tr><td>Four tools</td><td><code>what_if</code>, <code>search_knowledge</code>, <code>check_text</code>, <code>evaluate_request</code>; each validates its input and returns JSON</td><td>Numbers and policy outcomes are computed by code, so they match the site and the policy. Claude chooses and chains them; the trace shows each call.</td></tr>
+    <tr><td>Policy as code</td><td><code>evaluate_request</code> runs the one-page policy's gates (consent, whose voice, account tier, public-figure, limits, content, labels) with section numbers</td><td>Answers "what should the policy do if..." from the policy itself. A test ties its constants to the printed policy.</td></tr>
+    <tr><td>Advisory second reviewer</td><td>Optional button in the Clone Studio: one Claude call on the typed text; rules stay the authority; Claude can escalate but never lower a hold or block</td><td>The keyword check misses about a fifth of scam scripts; an LLM can catch some it misses, but it can be wrong or tricked, so a human decides.</td></tr>
+    <tr><td>A calculator tool</td><td><code>what_if</code> validates and clamps inputs, then calls <code>compute()</code></td><td>Language models make arithmetic slips; the tool makes scenario numbers exact and consistent with the site.</td></tr>
+    <tr><td>Bounded agent loop</td><td>At most 6 model calls per question (5 on the Claude Code path); search twice, other tools three times each, enforced in code</td><td>Prevents runaway loops and cost; no tool has side effects.</td></tr>
+    <tr><td>Model and effort</td><td>Claude Sonnet 5.5 at <b>medium</b> effort (configurable by environment variable)</td><td>Grounded Q&amp;A over a small context needs quality but not maximum reasoning; medium balances cost and speed.</td></tr>
+    <tr><td>Prompt caching</td><td>The fixed system prompt (rules and source index) is marked for caching on the API path</td><td>It is identical on every question. It is small now that passages are retrieved per question, so the saving is modest.</td></tr>
+    <tr><td>Key or login stays on the server</td><td>Environment variable or a private <code>.env</code>, or your Claude Code login; never sent to the page</td><td>Anything in browser code is readable by anyone.</td></tr>
+    <tr><td>Server hardening</td><td>Binds to this machine only; checks Host and Origin; serves only whitelisted files; caps message size and count; 30 questions and 12 second opinions per 10 minutes; at most 3 at once (2 on the Claude Code path); friendly errors</td><td>Protects the key and prevents abuse or accidental cost. Ironically, it is the project's own safeguards philosophy applied to itself.</td></tr>
+    <tr><td>Refusals and misuse</td><td>The system prompt refuses to help defeat safeguards; it handles the model's refusal stop-reason</td><td>A safeguards project must not coach attackers.</td></tr>
+  </table>
+
+  <div class="box box--warn">
+    <span class="lbl">Be honest about what is verified</span>
+    <p><b>Verified:</b> offline mode, all calculations, the browser interface including the trace panel, the live path through <b>Claude Code</b> with real answers (an overview, a text check, a policy scenario, a chained policy-then-calculator question, an injection attempt, an evasion request and an off-topic question), and the API-key path against a <b>fake client</b> that mimics the SDK. <b>Not verified:</b> a real call with an API key (none was available), retrieval quality beyond small hand-written question sets, and the second reviewer's accuracy (two real scam scripts escalated; no measured rate). If asked: "Offline mode and the Claude Code route are tested for real; the direct API-key route is tested against a simulated API." Before the viva, start the lab with the launcher and ask one question and one what-if question, so you know it is live.</p>
+    <p><b>Clone Studio, verified:</b> a real clone end to end in Chrome with a fake microphone, using computer-generated test voices: the owner's voice was accepted (similarity 0.91), a different voice was refused (0.56) and locked out after three tries, scam-style text was held and a threatening one blocked, and the clone came out watermarked and the detector found the mark again, also after a simulated phone line. <b>Second opinion:</b> with the real engine and consent gate, real Claude escalated a scam script the keyword rules allowed, agreed that an OTP request needs a human, and was not fooled by a script that told it to answer "low risk". <b>Not verified:</b> real human voices on a real microphone (the 0.85 threshold is an estimate; one similar-sounding test voice scored 0.84), whether the cloned audio sounds good (you must listen to it), the browser word check, and Safari or Firefox.</p>
+  </div>
+
+  <div class="box box--say">
+    <span class="lbl">If asked "who built this?" or "what tools did you use?"</span>
+    <p>Answer plainly and truthfully, including any AI coding help you used, and then show that you understand it: be able to explain <code>model.js</code>, the tokens, the simulator's random draws and the assistant's three modes without notes. Examiners are usually more interested in whether you can explain and defend the work than in the tooling.</p>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 9 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">9</span>Limitations and honesty notes</h1>
+  <p class="lead">Say these <i>before</i> you are asked. Each one is a strength when you present it with a remedy.</p>
+
+  <table class="split">
+    <thead><tr><th style="width:4%">#</th><th style="width:30%">Limitation</th><th style="width:34%">Why it matters</th><th>What you would do</th></tr></thead>
+    <tr><td>1</td><td>Trial results are taken at face value</td><td>Attackers adapt; a 97% block rate today is not a promise.</td><td>Quarterly red-team; tripwires; re-measure after launch.</td></tr>
+    <tr><td>2</td><td>Three assumptions are mine: 100% of malicious attempts use a recording, 50% target public figures, 50% use scam scripts</td><td>The residual-risk figure ({{afterText}}) depends on them; changing "pre-recorded" to 70% doubles it.</td><td>Show them as labelled sliders; collect real data in the pilot.</td></tr>
+    <tr><td>3</td><td>Controls assumed to fail independently</td><td>One technique (a live voice changer) could defeat several layers at once, so leakage would be higher.</td><td>Test combined bypasses in red-team exercises.</td></tr>
+    <tr><td>4</td><td>Only the public-figure check is costed in rupees</td><td>Reviewer time, engineering and verification costs are not priced. I show review workload (≈{{reviewHours}} h a month at an assumed 10 minutes each).</td><td>Cost the whole programme once salaries and vendor quotes are known.</td></tr>
+    <tr><td>5</td><td>No data on fraud losses</td><td>So I cannot compute a return on the safeguards or a break-even point.</td><td>Estimate loss per incident with the finance team.</td></tr>
+    <tr><td>6</td><td>The watermark covers only Awaaz's audio and is lost often over phone lines</td><td>It cannot prove a clip is real or stop a scam in progress.</td><td>Pair it with labels, call-backs and platform and telecom measures.</td></tr>
+    <tr><td>7</td><td>The consent step can be bypassed (live voice conversion, a tricked victim)</td><td>It is the strongest control but not unbeatable.</td><td>Stronger liveness; verified accounts; red-team.</td></tr>
+    <tr><td>8</td><td>Policy gaps: minors and deceased people</td><td>Live consent cannot be given by them.</td><td>Guardian and estate authorisation with extra review.</td></tr>
+    <tr><td>9</td><td>Legal references are indicative (DPDP Act 2023, cybercrime.gov.in, helpline 1930)</td><td>I am not a lawyer, and the law differs between jurisdictions and changes.</td><td>Legal review before adoption.</td></tr>
+    <tr><td>10</td><td>The simulator and consent demo are illustrations</td><td>They do not detect or clone anything; the demo does not upload audio, but a browser's speech service may process it.</td><td>Say so on screen and in the viva.</td></tr>
+    <tr><td>11</td><td>Live AI assistant not yet run against the real API</td><td>Only tested against a fake client.</td><td>Run it once with a key; check an answer and a what-if.</td></tr>
+    <tr><td>12</td><td>The assistant can still be wrong, and retrieval can miss the right passage</td><td>It answers from retrieved sources only, but keyword retrieval can miss a paraphrase and language models can misread.</td><td>Citations, the trace panel, a second search, the tools, and a visible disclaimer. At scale: hybrid search and an evaluation set.</td></tr>
+    <tr><td>13</td><td>The LLM second reviewer is advisory and its accuracy is not measured</td><td>I tried a handful of scripts; it escalated two scams the rules allowed. I have no false-positive or false-negative rates, and an LLM can be fooled.</td><td>Evaluate on a labelled set of scripts; keep a human decision and the rules as the authority.</td></tr>
+  </table>
+
+  <div class="box box--say">
+    <span class="lbl">The honest-closing sentence</span>
+    <p>"Technical safeguards reduce misuse; they do not remove it. My numbers are estimates built on the brief's trial data and three stated assumptions, and I would validate them in a 30-day pilot and keep tripwires running. Awaaz's controls are the first ring of four, so companies still need call-backs, platforms need labelling, and the public needs awareness."</p>
+  </div>
+
+  <h2>Mistakes that cost marks</h2>
+  <div class="cols">
+    <ul>
+      <li>Saying a watermark <i>prevents</i> fraud. It only helps trace and label.</li>
+      <li>Saying a flag means "malicious". Only about {{pfPrecision}} of public-figure flags are real.</li>
+      <li>Using 20,000 for the user-impact numbers without saying you chose to (or 19,900 for the check's cost).</li>
+      <li>Mixing up "89% faster" and "89 times faster". It is a {{takedownCut}} cut, or {{takedownSpeedup}}×.</li>
+    </ul>
+    <ul>
+      <li>Claiming you built a real cloning or detection model. You built the analysis, policy and simulation.</li>
+      <li>Claiming "RAG with a vector database". It is BM25 offline and full-context prompting live.</li>
+      <li>Saying the assistant is "fully tested with Claude". It has not yet run against the real API.</li>
+      <li>Defending instead of acknowledging a weak point. Name it, then give the remedy.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PART 10 ═════════════════════════ -->
+<section class="part">
+  <h1 class="part-title"><span class="part-no">10</span>Glossary</h1>
+  <p class="lead">Short definitions you can say aloud.</p>
+  <dl class="gl">
+    <div><dt>Voice cloning</dt><dd>Generating speech in a particular person's voice from a short sample of it.</dd></div>
+    <div><dt>Zero-shot</dt><dd>Cloning without training a new model for each person: the sample is used on the fly.</dd></div>
+    <div><dt>Speaker embedding</dt><dd>A list of numbers summarising how a voice sounds: its "fingerprint".</dd></div>
+    <div><dt>Cosine similarity</dt><dd>A 0–1 score of how alike two embeddings are. Awaaz holds a clone at 0.80 or more against a known voice.</dd></div>
+    <div><dt>Voice conversion</dt><dd>Changing one person's live speech to sound like another's; can defeat naive live-consent checks.</dd></div>
+    <div><dt>Liveness check</dt><dd>Proof that a real person is present now, not a recording (e.g. a random sentence).</dd></div>
+    <div><dt>Watermark</dt><dd>An inaudible signal hidden in generated audio so a detector can later recognise it.</dd></div>
+    <div><dt>Provenance / C2PA</dt><dd>A signed record of where content came from. C2PA "Content Credentials" is an industry standard for it. <span class="tag t-bg">Background</span></dd></div>
+    <div><dt>Recall</dt><dd>Share of the real bad cases a check catches (e.g. 88%).</dd></div>
+    <div><dt>False positive</dt><dd>An innocent case wrongly flagged (e.g. 1.5% of genuine users).</dd></div>
+    <div><dt>Precision</dt><dd>Share of flags that are really bad. Low when bad cases are rare.</dd></div>
+    <div><dt>Base rate</dt><dd>How common the bad event is overall (0.5% here). It drives precision.</dd></div>
+    <div><dt>Threshold</dt><dd>The score cut-off for acting (0.80). Moving it trades recall against false positives.</dd></div>
+    <div><dt>Friction</dt><dd>Extra effort that slows or loses users (the 2-minute consent step).</dd></div>
+    <div><dt>Defence in depth</dt><dd>Stacking several imperfect controls so each catches what others miss.</dd></div>
+    <div><dt>Dual-use</dt><dd>Technology with both beneficial and harmful uses.</dd></div>
+    <div><dt>Proportionality</dt><dd>Matching the strength of a control to the level of risk.</dd></div>
+    <div><dt>Human in the loop</dt><dd>A person reviews an automated decision before harm is done.</dd></div>
+    <div><dt>Red-team</dt><dd>People deliberately trying to break your safeguards, to find weaknesses first.</dd></div>
+    <div><dt>Kill-switch</dt><dd>A control that can immediately pause a feature (here, cloning).</dd></div>
+    <div><dt>Tripwire</dt><dd>A pre-agreed metric threshold that triggers a defined action (e.g. drop-off above 8%).</dd></div>
+    <div><dt>KPI</dt><dd>A measured indicator of whether the policy is working.</dd></div>
+    <div><dt>Audit log</dt><dd>A tamper-evident record of who did what, used for accountability.</dd></div>
+    <div><dt>Takedown</dt><dd>Disabling a harmful voice or audio after a report; the policy sets 24 hours.</dd></div>
+    <div><dt>Maker–checker</dt><dd>Two-person approval for a sensitive action such as a payment.</dd></div>
+    <div><dt>DPDP Act 2023</dt><dd>India's Digital Personal Data Protection Act; the policy says personal data is handled under it. <span class="tag t-bg">Background</span></dd></div>
+    <div><dt>LLM</dt><dd>Large language model: a neural network trained on text that generates language.</dd></div>
+    <div><dt>RAG</dt><dd>Retrieval-augmented generation: fetch relevant documents and give them to the model to answer from. Here: BM25 keyword retrieval, shown to the reader.</dd></div>
+    <div><dt>BM25</dt><dd>A classic keyword-ranking formula that scores documents by how well they match a query's words.</dd></div>
+    <div><dt>Context window</dt><dd>How much text a model can read at once. A small corpus can fit entirely.</dd></div>
+    <div><dt>Prompt caching</dt><dd>Reusing a large, unchanging prompt across requests to cut cost and latency.</dd></div>
+    <div><dt>Tool use</dt><dd>The model asks the program to run a function (here the calculator, a search, the text check or the policy engine) and uses the result.</dd></div>
+    <div><dt>Agentic</dt><dd>A system where the model chooses actions or tools in a loop to reach a goal.</dd></div>
+    <div><dt>Hallucination</dt><dd>A fluent but unsupported or false model answer. Grounding and citations reduce it.</dd></div>
+    <div><dt>Prompt injection</dt><dd>Text that tries to override the model's instructions. Limited here by validated tools with no side effects, untrusted text fenced as data, and strict output checks.</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════════════════════ PART 11 ═════════════════════════ -->
+<section class="part pg">
+  <h1 class="part-title"><span class="part-no">11</span>One-page cheat sheet</h1>
+  <div class="cols sheet">
+    <div>
+      <h3>The brief</h3>
+      <table>
+        <tr><td>Volume</td><td>20,000 clones / month · 0.5% malicious</td></tr>
+        <tr><td>Consent</td><td>blocks <b>97%</b> pre-recorded · +2 min · <b>6%</b> drop</td></tr>
+        <tr><td>Public figure</td><td><b>88%</b> caught · <b>1.5%</b> false · Rs 0.30 · 0.80 · 5,000 voices</td></tr>
+        <tr><td>Watermark</td><td><b>96%</b> MP3 · <b>71%</b> phone</td></tr>
+        <tr><td>Text check</td><td><b>79%</b> caught · <b>2%</b> false</td></tr>
+        <tr><td>Reports</td><td>9 days now → 24 h target</td></tr>
+      </table>
+
+      <h3>The five answers (129.2)</h3>
+      <table>
+        <tr><th>Ask</th><th>Working</th><th>Answer</th></tr>
+        <tr><td>(a) Malicious</td><td>20,000 × 0.5%</td><td class="num">{{malicious}}</td></tr>
+        <tr><td>(b) Lost</td><td>6% × {{genuine}}</td><td class="num">{{consentLost}}</td></tr>
+        <tr><td>(b) Flagged</td><td>1.5% × {{genuine}}</td><td class="num">{{pfWrongD1}} ≈ {{pfWrong}}</td></tr>
+        <tr><td>(c) Cost</td><td>20,000 × Rs 0.30</td><td class="num">{{pfCost}}</td></tr>
+        <tr><td>Per year</td><td>× 12</td><td class="num">{{pfCostYear}}</td></tr>
+      </table>
+      <p style="margin:0 0 2px">All-20,000 shortcut: {{consentLostAll}} and {{pfWrongAll}}. Cost always on <b>all</b> attempts.</p>
+
+      <h3>My derived numbers</h3>
+      <ul>
+        <li>Waterfall <b>{{malicious}} → {{afterConsent}} → {{afterPF}} → {{afterText}}</b></li>
+        <li>{{genuinePerBlocked}} genuine lost per attacker blocked; {{userHours}} user-hours of consent time</li>
+        <li>PF flags ≈ {{pfFlags}}: {{pfTrue}} real → precision <b>{{pfPrecision}}</b></li>
+        <li>Review ≈ {{reviewPerDayD1}} a day, {{reviewHours}} h a month</li>
+        <li>Text check precision <b>{{textPrecision}}</b> (per 10,000 scripts)</li>
+        <li>Takedown {{hoursNow}} h → 24 h: <b>{{takedownCut}}</b> cut, {{takedownSpeedup}}×</li>
+        <li>Watermark misses {{wmMiss}} (phone), {{wmMp3Miss}} (MP3)</li>
+        <li>Total genuine affected ≈ {{totalAffected}} ({{affectedShare}})</li>
+      </ul>
+
+      <h3>Three assumptions to name</h3>
+      <ul>
+        <li>All malicious attempts use a recording (preShare 100%)</li>
+        <li>50% target a public figure · 50% use a scam script</li>
+        <li>Controls independent · 10 min per review</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Harms and principles</h3>
+      <ul>
+        <li><b>Harms:</b> fraud by impersonation · political misinformation · voice used without consent</li>
+        <li><b>CATS:</b> Consent · Accountability · Transparency · Safety</li>
+      </ul>
+
+      <h3>Why 71% matters (129.3)</h3>
+      <ul>
+        <li>{{wmMiss}} of phone-line clips undetected · detection is <i>after</i> the fact · only marks Awaaz's audio</li>
+        <li><b>"A receipt, not a lock."</b> No watermark ≠ authentic</li>
+        <li><b>Four rings:</b> product · companies &amp; families (call-back, dual approval) · telecoms &amp; platforms · public, regulators, law (1930)</li>
+      </ul>
+
+      <h3>The policy (129.4)</h3>
+      <ul>
+        <li>§1 Consent + public-figure (hold ≥0.80, review in 4 working h) · §2 Verified Professional ID · §3 Rate limits (2/day, 10/month vs 20/day, 300/month) · §4 Text checks · §5 Audit logs (24 months) · §6 Labels &amp; provenance · §7 Reporting + takedown <b>1 h / 4 h / 24 h</b> (2 h for scams, elections) · §8 Governance, kill-switch, KPIs</li>
+        <li>Enforcement: warn → restrict → suspend → ban &amp; refer</li>
+      </ul>
+
+      <h3>The verdict (129.5)</h3>
+      <ul>
+        <li><b>Yes to cloning; no to instant, anonymous, unlabelled cloning.</b> "Earn" instant: seconds <i>after</i> a 2-minute live consent.</li>
+        <li><b>Tiers:</b> 0 stock voices · 1 your own voice (consent + PF check) · 2 professional / third-party (ID + licence + logs) · hold lane for public figures</li>
+        <li><b>For:</b> real value, rare abuse, tools exist anyway. <b>Against:</b> asymmetric, irreversible harm; happened twice.</li>
+        <li><b>Tripwires:</b> drop-off &gt;8% · false flags &gt;2% · consent bypassed · takedown &gt;24 h</li>
+        <li>30-day pilot, then go live</li>
+      </ul>
+
+      <h3>Phrases to remember</h3>
+      <ul>
+        <li>"A <b>receipt, not a lock</b>."</li>
+        <li>"A flag means <b>look</b>, not <b>ban</b>": hold, explain, appeal.</li>
+        <li>"<b>Earn</b> instant; don't withdraw it."</li>
+        <li>"Friction matched to <b>risk</b>."</li>
+        <li>"Voice is <b>not</b> proof of identity."</li>
+      </ul>
+
+      <h3>Say it first</h3>
+      <ul>
+        <li>Rates are applied to <b>genuine</b> users; cost to <b>all</b> attempts</li>
+        <li>Live AI not yet run against the real API</li>
+        <li>Legal references are indicative</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

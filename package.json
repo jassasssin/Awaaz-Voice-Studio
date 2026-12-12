@@ -1,0 +1,28 @@
+{
+  "name": "awaaz-voice-safeguards-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Awaaz Voice Studio - Responsible-AI safeguards lab (Case 109, CO4)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "pdf": "node build.mjs --pdf",
+    "start": "node server/server.mjs",
+    "serve": "node server/server.mjs",
+    "test": "node test/ai.test.mjs && node test/agent.test.mjs && node test/review.test.mjs && node test/voice.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0",
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

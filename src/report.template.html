@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awaaz Voice Studio — Safeguards for a Voice-Cloning Product (Report)</title>
+<link rel="stylesheet" href="../assets/report.css">
+<link rel="stylesheet" href="../assets/policy.css">
+</head>
+<body>
+
+<!-- ═══════════════ PAGE 1 — SUMMARY ═══════════════ -->
+<section class="rp-page">
+  <header class="rp-head"><b>AWAAZ VOICE STUDIO</b><span>Responsible-AI briefing · Case 109 · CO4</span></header>
+  <p class="rp-kicker">Media Technology — Speech Synthesis</p>
+  <h1>Safeguards for a Voice-Cloning Product</h1>
+  <p class="rp-sub">Consent, watermarking and misuse detection at Awaaz Voice Studio</p>
+  <p class="rp-meta"><b>Prepared by:</b> the Responsible-AI lead &nbsp;·&nbsp; <b>For:</b> the founders, ahead of the next funding round &nbsp;·&nbsp; <b>Date:</b> 8 December 2026 &nbsp;·&nbsp; <b>Course:</b> LLMs, RAG &amp; Agentic AI, B.Tech CSE 2024–28</p>
+
+  <div class="rp-box">
+    <h2>The short answer</h2>
+    <p><b>Keep voice cloning, but stop offering it instant, anonymous and unlabelled.</b> Four controls from the trial (live consent, a public-figure check, a script check and an audio watermark) plus a 24-hour takedown process answer every gap in today's flow. The consent step alone stops <b>{{consentBlocked}} of the ≈{{malicious}}</b> malicious clones a month that rely on pre-recorded audio. The price: <b>{{consentLost}}</b> genuine users lost at that step, ≈<b>{{pfWrong}}</b> genuine users held for review by the public-figure check, and <b>{{pfCost}}</b> a month.</p>
+    <p>Because a watermark is detected in only <b>71%</b> of phone-line audio, prevention at the front door <i>and</i> verification outside the product (call-backs, public awareness) both remain essential.</p>
+  </div>
+
+  <h2>Key numbers</h2>
+  <table>
+    <tr><th style="width:38%">Question</th><th style="width:20%">Answer</th><th>Working</th></tr>
+    <tr><td>Malicious clones per month (129.2a)</td><td class="num">{{malicious}}</td><td>20,000 × 0.5%</td></tr>
+    <tr><td>Genuine users lost to the consent step (129.2b)</td><td class="num">{{consentLost}}</td><td>6% × 19,900 genuine users ({{consentLostAll}} if applied to all 20,000)</td></tr>
+    <tr><td>Genuine users wrongly flagged as public figures (129.2b)</td><td class="num">≈ {{pfWrong}}</td><td>1.5% × 19,900 = {{pfWrongD1}} ({{pfWrongAll}} if applied to all 20,000)</td></tr>
+    <tr><td>Monthly cost of the public-figure check (129.2c)</td><td class="num">{{pfCost}}</td><td>20,000 checks × Rs 0.30 (≈ {{pfCostYear}} a year)</td></tr>
+    <tr><td>Watermark misses over phone lines (129.3a)</td><td class="num">{{wmMiss}}</td><td>100% − 71% detection</td></tr>
+    <tr><td>Abuse-report response (129.4)</td><td class="num">9 d → 24 h</td><td>216 h → 24 h: {{takedownSpeedup}}× faster, ≈ {{takedownCut}} shorter</td></tr>
+  </table>
+
+  <h2>Where Awaaz stands today, and what answers each gap</h2>
+  <table>
+    <tr><th>Step</th><th>Today</th><th>Gap</th><th>Answer</th></tr>
+    <tr><td>Upload a sample</td><td>Any audio file accepted</td><td>No proof the speaker agrees</td><td>Live consent: read a random sentence</td></tr>
+    <tr><td>Clone</td><td>Instant</td><td>No check against well-known voices</td><td>Public-figure check (5,000 voices, 0.80)</td></tr>
+    <tr><td>Generate</td><td>Any text</td><td>No content checks</td><td>Text check: impersonation, payment asks</td></tr>
+    <tr><td>Output</td><td>MP3 download</td><td>No watermark or provenance</td><td>Watermark + metadata + audible labels</td></tr>
+    <tr><td>Abuse reports</td><td>Email inbox; 9-day average</td><td>Too slow</td><td>24-hour takedown + reporting channel <span class="pill pill--warn">policy</span></td></tr>
+  </table>
+  <p class="rp-small">Context: cloning from a 30-second sample for audiobook narrators and ad agencies; two incidents (a politician's fake clip, a finance head's scam call); 20,000 clones a month, ≈ 0.5% malicious.</p>
+
+  <h2>Document map</h2>
+  <div class="rp-map"><span><b>129.1</b> Harms &amp; principles · p.2</span><span><b>129.2</b> Calculations · p.3</span><span><b>129.3</b> Limits of watermarking · p.4</span><span><b>129.4</b> Policy (one page) · p.5</span><span><b>129.5</b> Recommendation · p.6</span></div>
+  <div class="rp-foot"><span>Awaaz Voice Studio · Safeguards briefing</span><span>Page 1 of 6</span></div>
+</section>
+
+<!-- ═══════════════ PAGE 2 — TASK 129.1 ═══════════════ -->
+<section class="rp-page">
+  <header class="rp-head"><b>AWAAZ VOICE STUDIO</b><span>Task 129.1 · Harms and principles</span></header>
+  <h2><span class="tag">129.1 (a)</span> The main harms of voice cloning</h2>
+
+  <h3>1. Fraud by impersonation</h3>
+  <p>A cloned voice defeats the oldest trust signal people have: <i>"I know that voice."</i> It is used for vishing, "finance-head" payment fraud, fake family emergencies and to fool voice-based identity checks. Money moves in minutes and is rarely recovered; victims are companies, families and older people. Awaaz's second incident, the scam call in a finance head's voice, is exactly this case. <span class="pill pill--bad">likelihood high · impact high · hard to undo</span></p>
+
+  <h3>2. Political misinformation</h3>
+  <p>A fabricated clip of a political leader spreads faster than any correction and can be timed around an election or a tense moment. It also creates the <i>liar's dividend</i>: genuine recordings can be dismissed as fakes, so trust in audio evidence erodes for everyone. Awaaz's first incident, the politician's fake clip, is this case. <span class="pill pill--bad">likelihood medium · impact very high · very hard to undo</span></p>
+
+  <h3>3. Use of a person's voice without consent</h3>
+  <p>A voice is personal, biometric and part of identity. A 30-second sample from any public video is enough to put words in someone's mouth: harassment, defamation, abusive or sexual content, or a narrator's voice reused without their agreement or pay. Today Awaaz accepts any audio file, so nothing shows that the speaker agrees. <span class="pill pill--warn">likelihood high · impact medium-high · partly reversible</span></p>
+  <p class="rp-small">Voice cloning is <b>dual-use</b>: the technology that gives a narrator or a patient their voice can also impersonate a finance head. Likelihood / impact ratings are the analyst's qualitative judgement, not trial data.</p>
+
+  <h2><span class="tag">129.1 (b)</span> Responsible-AI principles that apply</h2>
+  <table>
+    <tr><th style="width:15%">Principle</th><th style="width:36%">What it demands of Awaaz</th><th>How the safeguards policy delivers it</th></tr>
+    <tr><td>Consent</td><td>The voice's owner gives informed, specific, revocable permission, live; uploading a file does not imply it.</td><td>Live consent challenge (§1.1); owner can view, revoke and delete (§1.3); signed licence for any third-party voice (§2).</td></tr>
+    <tr><td>Accountability</td><td>A named human owner and a traceable record of who cloned what, when and for whom.</td><td>Verified professional accounts (§2); append-only audit logs (§5); 24-hour takedown (§7); Responsible-AI Lead with a kill-switch (§8).</td></tr>
+    <tr><td>Transparency</td><td>People can tell synthetic from real audio and are told honestly where the safeguards fall short.</td><td>Watermark, provenance metadata, audible labels and a public checker (§6); open disclosure of the 71% phone-line limit; transparency report (§8).</td></tr>
+    <tr><td>Safety</td><td>Foreseeable harm is prevented before release and limited in spread afterwards.</td><td>Public-figure check (§1.2); text check (§4); rate limits (§3); human review before release of flagged items; red-teaming (§8).</td></tr>
+  </table>
+
+  <h3>Which principle does the heavy lifting against which harm?</h3>
+  <table>
+    <tr><th>Harm</th><th>Consent</th><th>Accountability</th><th>Transparency</th><th>Safety</th></tr>
+    <tr><td>Fraud by impersonation</td><td>supporting</td><td><b>primary</b> (traceable fraudsters)</td><td>supporting</td><td><b>primary</b> (text check, rate limits)</td></tr>
+    <tr><td>Political misinformation</td><td>supporting</td><td>supporting</td><td><b>primary</b> (labels, provenance)</td><td><b>primary</b> (public-figure check)</td></tr>
+    <tr><td>Voice without consent</td><td><b>primary</b> (live challenge)</td><td><b>primary</b> (revocation, takedown)</td><td>supporting</td><td>supporting</td></tr>
+  </table>
+  <div class="rp-box rp-box--ok"><p>No single principle is enough. Consent stops people cloning voices that are not theirs; accountability makes the rules enforceable; transparency helps others detect what slips through; and safety adds checks where consent alone can be spoofed (for example by live voice conversion).</p></div>
+  <div class="rp-foot"><span>Awaaz Voice Studio · Safeguards briefing</span><span>Page 2 of 6</span></div>
+</section>
+
+<!-- ═══════════════ PAGE 3 — TASK 129.2 ═══════════════ -->
+<section class="rp-page">
+  <header class="rp-head"><b>AWAAZ VOICE STUDIO</b><span>Task 129.2 · Effect of the controls</span></header>
+  <h2><span class="tag">129.2</span> Calculations of misuse, friction and cost</h2>
+  <p class="rp-small">Inputs: 20,000 new clones a month; 0.5% malicious. Consent: blocks 97% of pre-recorded attempts, 6% of genuine users drop off, +2 min. Public-figure check: catches 88%, wrongly flags 1.5% of genuine users, Rs 0.30 per check. Text check: flags 79% of scam scripts, 2% false positives.</p>
+
+  <div class="rp-cols3">
+    <div class="rp-calc">
+      <h3>(a) Malicious clones</h3>
+      <span class="rp-formula">20,000 × 0.5% = 100</span>
+      <span class="ans">{{malicious}}</span> <span class="rp-small">per month</span>
+      <p class="rp-small" style="margin:3px 0 0">The other {{genuine}} (99.5%) are genuine.</p>
+    </div>
+    <div class="rp-calc">
+      <h3>(b) Genuine users affected</h3>
+      <span class="rp-formula">Consent: 6% × 19,900 = 1,194</span>
+      <span class="ans">{{consentLost}}</span> <span class="rp-small">lost to the consent step <i>(1,200 on all 20,000)</i></span>
+      <span class="rp-formula" style="margin-top:6px">Public-figure: 1.5% × 19,900 = {{pfWrongD1}}</span>
+      <span class="ans">≈ {{pfWrong}}</span> <span class="rp-small">wrongly flagged <i>(300 on all 20,000)</i></span>
+    </div>
+    <div class="rp-calc">
+      <h3>(c) Monthly cost</h3>
+      <span class="rp-formula">20,000 × Rs 0.30 = Rs 6,000</span>
+      <span class="ans">{{pfCost}}</span> <span class="rp-small">per month</span>
+      <p class="rp-small" style="margin:3px 0 0">≈ {{pfCostYear}} a year; every attempt is checked.</p>
+    </div>
+  </div>
+
+  <h2>What the numbers mean: friction against misuse reduction</h2>
+  <table>
+    <tr><th style="width:15%">Control</th><th style="width:23%">Misuse it stops</th><th style="width:25%">Genuine users it burdens</th><th>Reading</th></tr>
+    <tr><td>Live consent</td><td>{{consentBlocked}} of 100 (if every attacker uses a recording)</td><td>{{consentLost}} lost; ≈ {{userHours}} user-hours of extra time (20,000 × 2 min)</td><td>≈ <b>{{genuinePerBlocked}} genuine users inconvenienced per malicious clone stopped</b>. Recoverable friction; a deepfake is not.</td></tr>
+    <tr><td>Public-figure check</td><td>88% of public-figure clones (≈ {{pfTrue}} a month if half of attackers target public figures)</td><td>≈ {{pfWrong}} wrongly flagged; {{pfCost}}</td><td>Only ≈ <b>{{pfPrecision}}</b> of its flags are real catches (base-rate effect): flag = <b>hold for review</b>, never ban. ≈ {{reviewPerDay}} reviews/day, ≈ {{reviewHours}} reviewer-hours a month.</td></tr>
+    <tr><td>Text check</td><td>79% of scam scripts</td><td>2% false positives ≈ {{textFP}} per 10,000 scripts</td><td>If real scams are 0.5% of scripts, only ≈ {{textPrecision}} of flags are genuine scams: warn or hold, never auto-ban.</td></tr>
+    <tr><td>Watermark</td><td>Traceability after the fact, not prevention</td><td>None (negligible cost)</td><td>Detected in 96% of MP3 files, 71% over phone lines (task 129.3).</td></tr>
+  </table>
+
+  <h3>Residual risk when the controls are chained</h3>
+  <p>Assuming independent controls, and (illustratively, from the two incidents) that half of malicious clones target a public figure and half carry a scam script: <b>100 → {{afterConsent}}</b> after live consent <b>→ {{afterPF}}</b> after the public-figure check <b>→ {{afterText}}</b> after the text check. About <b>one malicious clone a month</b> would get through all three.</p>
+  <div class="rp-box rp-box--warn"><p><b>Sensitivity:</b> the 97% is measured against pre-recorded clips. If only 70% of attackers use a recording (the rest use real-time voice conversion), consent stops ≈ {{sensStopped}} instead of 97 and ≈ <b>{{sensAfter}}</b> malicious clones a month get through all three checks. This is why consent cannot be the only control, and why the red-team in the policy (§8) specifically tests live voice conversion.</p></div>
+  <div class="rp-box rp-box--ok"><p><b>Net effect, base case, per month:</b> the three checks stop ≈ <b>{{stoppedAll}} of {{malicious}}</b> malicious clones while burdening <b>{{totalAffected}}</b> genuine users ({{affectedShare}} of genuine users: {{consentLost}} lost at consent, ≈ {{pfWrong}} held for review). That is ≈ <b>{{overallRatio}} genuine users affected per malicious clone stopped</b>, a trade that is defensible because each affected user can return or be cleared, while a delivered deepfake cannot be recalled. The watermark and the 24-hour takedown process add traceability and speed at negligible friction.</p></div>
+  <p class="rp-small"><b>Method note.</b> Rates are applied to the genuine population (19,900); the textbook shortcut of applying them to all 20,000 gives 1,200 and 300, and the conclusions do not change. The public-figure check runs on every attempt. Human-review cost is expressed as workload, not rupees. Figures come from the trial and may differ in production.</p>
+  <div class="rp-foot"><span>Awaaz Voice Studio · Safeguards briefing</span><span>Page 3 of 6</span></div>
+</section>
+
+<!-- ═══════════════ PAGE 4 — TASK 129.3 ═══════════════ -->
+<section class="rp-page">
+  <header class="rp-head"><b>AWAAZ VOICE STUDIO</b><span>Task 129.3 · Limits of watermarking</span></header>
+  <h2><span class="tag">129.3 (a)</span> What does 71% detection over phone lines mean for scam calls?</h2>
+  <div class="rp-box rp-box--hot"><p><b>Of every 100 watermarked scam clips played over a phone line, 29 carry no detectable mark.</b> For compressed MP3 the miss rate is 4 in 100. The watermark is a <i>receipt</i>, not a <i>lock</i>.</p></div>
+  <ul>
+    <li><b>It is detection after the fact.</b> A live call is not paused to run a detector; the victim pays before anyone checks. The watermark supports investigation, attribution and takedown. It does not stop the call.</li>
+    <li><b>Phone channels erode the signal.</b> Narrow-band telephony codecs discard the high-frequency detail a watermark relies on, which is why detection falls from 96% to 71%.</li>
+    <li><b>It only marks Awaaz's own output.</b> A scammer using another vendor or an open-source model leaves no mark, so <i>no watermark does not mean the voice is real</i>. Treating absence as proof of authenticity would be dangerous.</li>
+    <li><b>Attackers can degrade it</b> (re-recording, noise, speed changes). A found mark is evidence; a missing mark proves nothing.</li>
+    <li><b>Conclusion:</b> keep the watermark (cheap, useful for provenance and enforcement), state its limits openly, and never present it as the main defence against phone fraud.</li>
+  </ul>
+  <table>
+    <tr><th>Where the audio travels</th><th>Detected</th><th>Undetected (of 100 clips)</th><th>Implication</th></tr>
+    <tr><td>Compressed MP3 file</td><td class="num">96%</td><td class="num">4</td><td>Strong provenance for downloads and social posts</td></tr>
+    <tr><td>Audio played over a phone line</td><td class="num">71%</td><td class="num">29</td><td>Useful forensically; useless in real time</td></tr>
+    <tr><td>Made with another tool</td><td class="num">n/a</td><td class="num">all</td><td>Nothing to detect; need other defences</td></tr>
+  </table>
+
+  <h2><span class="tag">129.3 (b)</span> Measures needed outside the product</h2>
+  <table>
+    <tr><th style="width:21%">Layer</th><th style="width:50%">Measures</th><th>Owner</th></tr>
+    <tr><td>Companies &amp; families</td><td><b>Verification call-backs</b> on a number you already hold; <b>dual approval</b> (maker–checker) for payments; a family or team <b>code word</b>; never treat a voice as proof of identity; payee and bank-detail changes that cannot be completed by phone alone.</td><td>Finance, security and operations teams; households</td></tr>
+    <tr><td>Telecoms &amp; platforms</td><td>Scam-call screening and spam labelling; synthetic-audio detection and labelling on social platforms; fast takedown of reported fakes; <b>shared abuse signals</b> and hashes between speech vendors.</td><td>Telecom operators, platforms, industry bodies</td></tr>
+    <tr><td>Public &amp; awareness</td><td><b>Public awareness</b> campaigns: a familiar voice is no longer proof; practical advice for older people; election-period warnings.</td><td>Government, media, NGOs, Awaaz (education content)</td></tr>
+    <tr><td>Regulators &amp; law</td><td>Labelling and provenance rules, personality-rights and fraud law, and clear reporting routes (cybercrime portal and helpline 1930).</td><td>Regulators, law enforcement, courts</td></tr>
+  </table>
+  <h3>The call-back habit: the cheapest defence there is</h3>
+  <ol class="rp-steps">
+    <li><b>Urgent request</b><br>"Transfer now, it's me."</li>
+    <li><b>Don't trust the voice</b><br>Voice ≠ identity.</li>
+    <li><b>Hang up</b><br>Resist the pressure.</li>
+    <li><b>Call back</b><br>On a number you already hold.</li>
+    <li><b>Second approver</b><br>Maker–checker.</li>
+    <li><b>Release</b><br>Only after the above.</li>
+  </ol>
+  <div class="rp-box"><p><b>Implication for Awaaz:</b> publish the 71% figure, give banks and companies a free clip-checker and a trusted-flagger channel, and ship customer-facing guidance on call-back verification. The product is only the innermost ring of the defence.</p></div>
+  <div class="rp-foot"><span>Awaaz Voice Studio · Safeguards briefing</span><span>Page 4 of 6</span></div>
+</section>
+
+<!-- ═══════════════ PAGE 5 — TASK 129.4 (policy) ═══════════════ -->
+<section class="rp-page rp-page--policy">
+<!--POLICY-->
+</section>
+
+<!-- ═══════════════ PAGE 6 — TASK 129.5 ═══════════════ -->
+<section class="rp-page">
+  <header class="rp-head"><b>AWAAZ VOICE STUDIO</b><span>Task 129.5 · The hard question</span></header>
+  <h2><span class="tag">129.5</span> Is it responsible to offer instant cloning at all?</h2>
+  <div class="rp-cols">
+    <div>
+      <h3 style="color:#047857">The case for</h3>
+      <ul>
+        <li><b>Real value:</b> narrators, ad agencies, dubbing into Indian languages, people who lost their voice to illness. Speed is the product.</li>
+        <li><b>Abuse is rare.</b> About 0.5% (100 of 20,000) of clones are malicious; heavy friction taxes the 99.5%.</li>
+        <li><b>It exists anyway.</b> Open-source cloning is a download away; refusing may push bad actors to tools with no watermark.</li>
+        <li><b>Friction costs a start-up.</b> A 6% drop-off at one step is lost revenue before the funding round.</li>
+        <li><b>Over-blocking harms people too:</b> 1.5% of genuine users are wrongly flagged.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#be123c">The case against (as-is)</h3>
+      <ul>
+        <li><b>Harm is asymmetric.</b> A user's inconvenience is recoverable; a fake clip can swing an election or empty an account, and its victims never agreed.</li>
+        <li><b>It already happened twice.</b> "Instant, anonymous, unlabelled" are the Table 129.1 gaps both incidents used.</li>
+        <li><b>The safeguards are cheap:</b> Rs 6,000 a month and two minutes per clone.</li>
+        <li><b>Later detection is unreliable:</b> the watermark misses 29% over phone lines.</li>
+        <li><b>Real exposure:</b> platform bans, liability, investor due diligence.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <tr><th style="width:50%">What the safeguards cost, per month</th><th>What they buy</th></tr>
+    <tr><td style="font-weight:400;background:#fff">{{consentLost}} genuine users lost at consent · ≈ {{pfWrong}} wrongly flagged (held, not banned) · {{pfCost}} for the public-figure check · 2 minutes added to each clone</td><td>{{consentBlocked}} of 100 malicious pre-recorded clones stopped at the door · ≈ {{afterText}} left after all three checks (base case) · abuse response 9 days → 24 h (≈ {{takedownCut}} faster) · every output traceable, labelled and logged</td></tr>
+  </table>
+
+  <div class="rp-box rp-box--ok">
+    <h2 style="margin-top:0">Recommendation: yes to voice cloning; no to cloning that is instant, anonymous, unlabelled and unaccountable.</h2>
+    <p>Do not withdraw instant cloning; <b>earn it</b>. "Instant" should mean <i>seconds after a two-minute consent challenge</i>, not <i>no checks</i>. Match friction to risk:</p>
+  </div>
+  <div class="rp-tiers">
+    <div class="t0"><b>Tier 0 · Stock &amp; licensed voices</b>Instant. No cloning, no new risk.</div>
+    <div class="t1"><b>Tier 1 · Your own voice</b>Instant after live consent (~2 min) and an automatic public-figure check; watermark, label, low limits.</div>
+    <div class="t2"><b>Tier 2 · Professional &amp; third-party</b>Verified identity, signed licence per voice, audit logs, higher limits.</div>
+    <div class="th"><b>Hold lane · public-figure match ≥ 0.80</b>Human review within 4 h; released only with that person's authorisation.</div>
+  </div>
+
+  <h3>Why this answer</h3>
+  <ol>
+    <li><b>Asymmetry:</b> friction is bounded and recoverable (6%, two minutes); a miss is unbounded and irreversible for third parties.</li>
+    <li><b>Efficiency:</b> consent alone removes {{consentBlocked}} of 100 malicious clones; the other checks cost Rs 6,000 a month.</li>
+    <li><b>Honesty about limits:</b> a 71% phone-line watermark means prevention at the front door is essential, and outside measures (call-backs, awareness) still matter.</li>
+    <li><b>Proportion:</b> the low-risk majority stays fast; only high-risk paths get heavy checks.</li>
+  </ol>
+  <h3>Tripwires: what would change the recommendation</h3>
+  <ul class="rp-trip">
+    <li><b>Consent drop-off &gt; 8%</b> → redesign the consent UX (languages, mobile, shorter sentence) before loosening it.</li>
+    <li><b>False flags &gt; 2%</b> → retune the 0.80 threshold; add reviewers.</li>
+    <li><b>Consent bypassed by live voice conversion</b> → stronger liveness, or verified accounts only.</li>
+    <li><b>Takedowns slower than 24 h for &gt; 5% of reports</b> → pause new professional sign-ups.</li>
+  </ul>
+  <p class="rp-small">Roll out as a 30-day pilot on part of the traffic, compare drop-off and abuse, then go live, with the Responsible-AI Lead holding a kill-switch.</p>
+  <div class="rp-foot"><span>Awaaz Voice Studio · Safeguards briefing</span><span>Page 6 of 6</span></div>
+</section>
+</body>
+</html>

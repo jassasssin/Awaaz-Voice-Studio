@@ -1,0 +1,68 @@
+/* One-page A4 policy sheet. Used on the website (scaled) and in the printable PDF. */
+/* Static font instances (cut from the variable fonts at the exact weights used here, so metrics and layout are unchanged).
+   Chrome cannot subset variable fonts: it embeds them as Type 3 glyph drawings, which breaks copy-paste, search and screen readers in the PDF. */
+@font-face { font-family: 'Inter Print'; src: url('fonts/print/inter-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Inter Print'; src: url('fonts/print/inter-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Inter Print'; src: url('fonts/print/inter-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Inter Print'; src: url('fonts/print/inter-650.woff2') format('woff2'); font-weight: 650; font-style: normal; }
+@font-face { font-family: 'Inter Print'; src: url('fonts/print/inter-700.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Space Grotesk Print'; src: url('fonts/print/space-grotesk-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Space Grotesk Print'; src: url('fonts/print/space-grotesk-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Space Grotesk Print'; src: url('fonts/print/space-grotesk-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Space Grotesk Print'; src: url('fonts/print/space-grotesk-650.woff2') format('woff2'); font-weight: 650; font-style: normal; }
+@font-face { font-family: 'Space Grotesk Print'; src: url('fonts/print/space-grotesk-700.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+
+.policy-sheet {
+  --ink: #12141c; --muted: #4a5163; --line: #dcdfe8; --accent: #4338ca; --accent2: #0e7490; --hot: #be123c;
+  width: 794px; height: 1122px; box-sizing: border-box; padding: 30px 34px 22px;
+  background: #fcfbf8; color: var(--ink);
+  font-family: 'Inter Print', 'Inter', system-ui, sans-serif; font-size: 11.9px; line-height: 1.44;
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  background-image:
+    radial-gradient(900px 260px at 100% -60px, rgba(99,102,241,.14), transparent 60%),
+    radial-gradient(700px 240px at -10% 0, rgba(34,211,238,.12), transparent 60%);
+}
+.policy-sheet::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #22d3ee, #6366f1, #d946ef); }
+.pol-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 4px; }
+.pol-brand { display: flex; align-items: center; gap: 10px; }
+.policy-sheet b { color: inherit; }
+.pol-brand b { color: var(--ink); font: 700 13.6px/1 'Space Grotesk Print', sans-serif; letter-spacing: .16em; display: block; }
+.pol-brand small { font-size: 9.8px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.pol-mark { display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 0 7px; background: #12141c; border-radius: 8px; }
+.pol-mark i { display: block; width: 2.5px; border-radius: 2px; background: linear-gradient(#22d3ee, #a78bfa); }
+.pol-mark i:nth-child(1) { height: 8px; } .pol-mark i:nth-child(2) { height: 16px; } .pol-mark i:nth-child(3) { height: 11px; }
+.pol-mark i:nth-child(4) { height: 18px; } .pol-mark i:nth-child(5) { height: 7px; }
+.pol-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 9.8px; color: var(--muted); letter-spacing: .02em; }
+.pol-meta span:first-child { color: var(--accent); font-weight: 600; }
+
+.pol-title { margin: 14px 0 6px; font: 700 33px/1.05 'Space Grotesk Print', sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.pol-lede { margin: 0 0 13px; color: #2a2f3d; font-size: 12.4px; line-height: 1.48; }
+.pol-lede b { color: var(--accent); }
+.pol-ctx { display: block; margin-top: 4px; color: var(--muted); font-size: 10.8px; }
+
+.pol-cols { column-count: 2; column-gap: 22px; column-rule: 1px solid var(--line); flex: 1; }
+.pol-sec { break-inside: avoid; margin: 0 0 14px; padding: 0; transition: background .3s, box-shadow .3s; border-radius: 6px; }
+.pol-sec h2 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 5px; font: 700 13.8px/1.2 'Space Grotesk Print', sans-serif; color: var(--ink); }
+.pol-sec h2 span { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; transform: translateY(-1px); }
+.pol-sec h2 em { font: 500 9.4px 'Inter Print', sans-serif; color: var(--accent2); text-transform: uppercase; letter-spacing: .07em; margin-left: auto; padding-left: 6px; white-space: nowrap; }
+.pol-sec p { margin: 0 0 6px; text-align: left; hyphens: manual; }
+.pol-sec p b { color: #0b0d14; }
+.pol-sec p i { color: var(--muted); }
+.pol-small { font-size: 11px; color: #2e3443; }
+.pol-sec.is-hot { background: rgba(99,102,241,.14); box-shadow: 0 0 0 5px rgba(99,102,241,.14); }
+
+.pol-table { width: 100%; border-collapse: collapse; margin: 3px 0 6px; font-size: 11px; }
+.pol-table th, .pol-table td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; }
+.pol-table th { background: #eef0fb; color: var(--accent); font-weight: 600; }
+.pol-table td:first-child { font-weight: 600; background: #f8f8fb; }
+
+.pol-sla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 7px; }
+.pol-sla div { border: 1px solid var(--line); border-radius: 7px; padding: 6px 6px; text-align: center; background: #fff; }
+.pol-sla b { display: block; font: 700 15px 'Space Grotesk Print', sans-serif; color: var(--accent); }
+.pol-sla span { display: block; font-size: 9.6px; color: var(--muted); line-height: 1.2; }
+.pol-sla .hot { background: #fff1f2; border-color: #fda4af; }
+.pol-sla .hot b { color: var(--hot); }
+
+.pol-foot { display: flex; justify-content: space-between; gap: 18px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 9.8px; color: var(--muted); }
+.pol-foot span:first-child { max-width: 560px; }
+.pol-foot b { color: var(--hot); }

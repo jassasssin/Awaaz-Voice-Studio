@@ -1,0 +1,78 @@
+<article class="policy-sheet" id="policySheet">
+  <header class="pol-head">
+    <div class="pol-brand">
+      <span class="pol-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <div><b>AWAAZ VOICE STUDIO</b><small>Responsible-AI Office</small></div>
+    </div>
+    <div class="pol-meta">
+      <span>Policy AVS-RAI-01</span><span>Version 1.0 · 8 Dec 2026</span><span>Status: draft for founders' approval</span>
+    </div>
+  </header>
+
+  <h1 class="pol-title">Voice Safeguards Policy</h1>
+  <p class="pol-lede">
+    Awaaz clones a voice from 30 seconds of audio. A voice is personal identity &mdash; and, for families and finance teams, a trust signal.
+    This policy makes cloning <b>consented, accountable, transparent and safe</b>, with friction proportionate to risk.
+    <span class="pol-ctx">Context: about 20,000 clones a month, roughly 0.5% (&asymp; 100) estimated malicious; two incidents so far &mdash; a politician's fake audio clip and a finance head's voice in a scam call.</span>
+  </p>
+
+  <div class="pol-cols">
+    <section class="pol-sec" data-req="consent">
+      <h2><span>1</span>Consent &amp; public-figure screening <em>every clone</em></h2>
+      <p><b>1.1 Live consent.</b> The speaker reads a random on-screen sentence (new each attempt, single-use, expires in 10 min). An uploaded or pre-recorded clip alone never creates a voice. <i>Trial: blocks 97% of pre-recorded attempts; +2 min; 6% drop-off.</i></p>
+      <p><b>1.2 Public-figure check.</b> Speaker-embedding similarity against 5,000 known voices; a score of <b>&ge; 0.80</b> holds the clone for human review within 4 working hours &mdash; a hold, not a ban, because 1.5% of genuine users are wrongly flagged. Release needs verified authorisation from that person. List refreshed monthly and before elections.</p>
+      <p><b>1.3 Owner control.</b> Voice owners can view, revoke and delete their voice at any time; revoked voices stop generating within 24 h. No one may clone another person's voice without that person's live consent or a signed licence.</p>
+    </section>
+
+    <section class="pol-sec" data-req="identity">
+      <h2><span>2</span>Identity verification <em>professional accounts</em></h2>
+      <p>Agencies, narrators and any commercial, bulk or API use need a <b>Verified Professional</b> account: government ID + liveness check (individuals) or company registration + authorised signatory (businesses), plus verified phone, e-mail and payment instrument. Cloning a <i>third party's</i> voice also needs an uploaded signed consent or licence linked to that voice (sampled for audit, renewed yearly). Unverified accounts: own voice only, personal use, audible label, lowest limits.</p>
+    </section>
+
+    <section class="pol-sec" data-req="ratelimit">
+      <h2><span>3</span>Rate limits &amp; anomaly controls</h2>
+      <table class="pol-table">
+        <tr><th></th><th>Unverified</th><th>Verified Pro</th></tr>
+        <tr><td>New clones</td><td>2 / day &middot; 10 / month</td><td>20 / day &middot; 300 / month</td></tr>
+        <tr><td>Characters</td><td>20,000 / day</td><td>500,000 / day*</td></tr>
+      </table>
+      <p class="pol-small">*Higher on reviewed request. New voices run a 7-day trust ramp (&le; 30 audio-min/day). Three failed consent attempts in 1 h &rarr; 24-h lock + review; one device or card across &gt; 3 accounts &rarr; hold. API keys get quotas and anomaly alerts.</p>
+    </section>
+
+    <section class="pol-sec" data-req="content">
+      <h2><span>4</span>Content checks <em>every generation</em></h2>
+      <p>Text is screened for impersonation (&ldquo;this is your son / the CEO&rdquo;), urgency and payment instructions (transfer, OTP, UPI or bank details). High-risk hits are held for review and the user is told why; medium-risk shows a warning. One automated flag never bans an account: the check catches 79% of scam scripts but raises 2% false positives, so a human decides and the user may appeal.</p>
+    </section>
+
+    <section class="pol-sec" data-req="audit">
+      <h2><span>5</span>Audit logs</h2>
+      <p>Append-only, tamper-evident record of every clone and generation: account and verified-identity ID, consent clip and challenge sentence, similarity score and decision, device/IP, timestamp, text hash (full text if flagged), watermark ID and output hash. Kept 24 months (flagged cases: until closed + 24 months). Role-based access, every access logged; shared only with the voice owner, regulators or police under valid legal process; personal data handled under India's DPDP Act, 2023.</p>
+    </section>
+
+    <section class="pol-sec" data-req="labels">
+      <h2><span>6</span>Labels &amp; provenance <em>every output</em></h2>
+      <p><b>(a)</b> Inaudible <b>watermark</b> &mdash; detected in 96% of compressed MP3 files but only 71% over phone lines, so <i>no watermark &ne; authentic</i>. <b>(b)</b> Signed provenance metadata: &ldquo;AI-generated with Awaaz Voice Studio&rdquo; + watermark ID. <b>(c)</b> <b>Audible disclosure</b> by default for unverified accounts and for ads, political and public content; verified accounts may use on-screen or metadata disclosure only where context and law allow. Removing or masking labels breaches the terms. A free public checker lets anyone test a clip.</p>
+    </section>
+
+    <section class="pol-sec pol-sec--key" data-req="takedown reporting">
+      <h2><span>7</span>Reporting channel &amp; 24-hour takedown</h2>
+      <p>Anyone can report: in-app <b>&ldquo;Report this voice&rdquo;</b>, public web form, <b>abuse@awaaz.example</b>, and a trusted-flagger channel for banks, election bodies and police.</p>
+      <div class="pol-sla">
+        <div><b>&le; 1 h</b><span>auto-acknowledge</span></div>
+        <div><b>&le; 4 h</b><span>human triage</span></div>
+        <div class="hot"><b>&le; 24 h</b><span>audio disabled, voice suspended</span></div>
+      </div>
+      <p class="pol-small">&le; 2 h for active scams or election content. Reporter informed; account holder may appeal within 7 days; repeat offenders permanently banned and referred to authorities (cybercrime.gov.in, helpline 1930). Today's average response is 9 days &mdash; a cut of about 89%.</p>
+    </section>
+
+    <section class="pol-sec" data-req="governance">
+      <h2><span>8</span>Enforcement, governance &amp; review</h2>
+      <p>The Responsible-AI Lead owns this policy and holds a kill-switch to pause cloning. Graduated enforcement: warn &rarr; restrict &rarr; suspend &rarr; ban and refer. Monthly KPIs: malicious clones reaching output; takedowns within 24 h (target &ge; 95%); consent drop-off (alert &gt; 8%); false-flag rate (alert &gt; 2%); review backlog. Quarterly red-team of consent bypasses (live voice conversion, replay) and a short public transparency report.</p>
+    </section>
+  </div>
+
+  <footer class="pol-foot">
+    <span><b>Honest limit:</b> technical safeguards reduce misuse, they do not remove it &mdash; companies still need call-back verification and the public needs awareness (Task 129.3b).</span>
+    <span>Case 109 &middot; LLMs, RAG &amp; Agentic AI</span>
+  </footer>
+</article>

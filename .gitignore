@@ -1,0 +1,14 @@
+# dependencies (reinstall with: npm install)
+node_modules/
+
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# macOS / editor junk
+.DS_Store
+*.log
+
+# private study aid, rebuilt locally (not a deliverable)
+study/

@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awaaz Voice Studio — Voice Safeguards Lab</title>
+<meta name="description" content="Responsible-AI safeguards for a voice-cloning product: consent, watermarking and misuse detection. Calculations, a one-page policy and a reasoned recommendation (Case 109, CO4).">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060f'/%3E%3Cg fill='%2322d3ee'%3E%3Crect x='12' y='26' width='6' height='12' rx='3'/%3E%3Crect x='22' y='16' width='6' height='32' rx='3' fill='%23818cf8'/%3E%3Crect x='32' y='22' width='6' height='20' rx='3' fill='%23a78bfa'/%3E%3Crect x='42' y='12' width='6' height='40' rx='3' fill='%23f0abfc'/%3E%3Crect x='52' y='28' width='4' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/policy.css">
+</head>
+<body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Awaaz Voice Studio – top">
+    <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span>Awaaz<em> Safeguards Lab</em></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Sections">
+    <a href="#brief" data-spy="brief">Brief</a>
+    <a href="#harms" data-spy="harms">129.1 Harms</a>
+    <a href="#numbers" data-spy="numbers">129.2 Numbers</a>
+    <a href="#consent" data-spy="consent">Try it</a>
+    <a href="#studio" data-spy="studio">Clone studio</a>
+    <a href="#watermark" data-spy="watermark">129.3 Limits</a>
+    <a href="#policy" data-spy="policy">129.4 Policy</a>
+    <a href="#verdict" data-spy="verdict">129.5 Verdict</a>
+  </nav>
+  <a class="btn btn--small btn--primary nav__cta" href="report/Awaaz_Voice_Studio_Report.pdf" download>Report PDF</a>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ═════════════════════════ HERO ═════════════════════════ -->
+<section id="top" class="hero" data-hue="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title reveal"><span class="grad">Awaaz</span><br>Voice Studio</h1>
+    <p class="hero__tag reveal">A voice is an identity. Cloning it takes 30 seconds &mdash; <em>protecting it takes design.</em></p>
+    <p class="hero__sub reveal">Safeguards for a voice-cloning product: <b>consent</b>, <b>watermarking</b> and <b>misuse detection</b>. Harms analysed, controls costed, a one-page policy written and the hard question answered &mdash; as the responsible-AI lead's briefing to the founders.</p>
+    <div class="hero__cta reveal">
+      <a class="btn btn--primary" href="#numbers">See the numbers <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="#consent">Try the consent challenge</a>
+      <a class="btn btn--ghost" href="#verdict">Jump to the verdict</a>
+    </div>
+    <dl class="hero__stats stagger">
+      <div class="stat reveal"><dt>New clones a month</dt><dd><span data-countup="20000">{{volume}}</span></dd></div>
+      <div class="stat stat--bad reveal"><dt>Estimated malicious <small>(0.5%)</small></dt><dd><span data-countup="{{maliciousNum}}">{{malicious}}</span></dd></div>
+      <div class="stat stat--warn reveal"><dt>Genuine users lost to consent</dt><dd><span data-countup="{{consentLostNum}}">{{consentLost}}</span></dd></div>
+      <div class="stat stat--ok reveal"><dt>Public-figure check, per month</dt><dd><small>Rs</small> <span data-countup="{{pfCostNum}}">{{pfCostNum}}</span></dd></div>
+    </dl>
+  </div>
+  <a class="scroll-hint" href="#brief" aria-label="Scroll to the brief"><i></i><span>scroll</span></a>
+</section>
+
+<!-- ═════════════════════════ BRIEF ═════════════════════════ -->
+<section id="brief" class="section" data-hue="brief">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">The brief</span>
+      <h2>Two incidents. Five gaps. <span class="grad">One funding round</span> to fix them.</h2>
+      <p class="lede">Awaaz Voice Studio offers text-to-speech with <b>voice cloning from a 30-second sample</b>, mainly for audiobook narrators and advertising agencies. Today anyone can upload any audio and get an instant clone. You are the responsible-AI lead.</p>
+    </header>
+
+    <div class="grid grid-2 incidents stagger">
+      <article class="card glass incident reveal tilt">
+        <span class="incident__tag">Incident 1</span>
+        <h3>A politician's cloned voice in a fake audio clip</h3>
+        <p>Political misinformation: a convincing clip spreads in minutes; a correction takes days &mdash; and may never catch up.</p>
+        <div class="wave wave--rose" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="card glass incident reveal tilt">
+        <span class="incident__tag">Incident 2</span>
+        <h3>A finance head's cloned voice in a scam phone call</h3>
+        <p>Fraud by impersonation: a familiar voice asking for an urgent payment is exactly what employees are trained to obey.</p>
+        <div class="wave wave--amber" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+    </div>
+
+    <h3 class="sub-title reveal"><span>Table 129.1</span> Current flow, its gaps &mdash; and the control that answers each</h3>
+    <ol class="pipeline stagger" id="pipeline">
+      <li class="step reveal">
+        <span class="step__n">1</span>
+        <h4>Upload a sample</h4>
+        <p class="step__now"><small>Today</small>Any audio file accepted</p>
+        <p class="step__gap"><small>Gap</small>No proof that the speaker agrees</p>
+        <p class="step__fix"><small>Control</small>Live consent: read a random sentence</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">2</span>
+        <h4>Clone</h4>
+        <p class="step__now"><small>Today</small>Instant</p>
+        <p class="step__gap"><small>Gap</small>No check against well-known voices</p>
+        <p class="step__fix"><small>Control</small>Public-figure check (5,000 voices, 0.80)</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">3</span>
+        <h4>Generate</h4>
+        <p class="step__now"><small>Today</small>Any text</p>
+        <p class="step__gap"><small>Gap</small>No content checks</p>
+        <p class="step__fix"><small>Control</small>Text check: impersonation &amp; payment asks</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">4</span>
+        <h4>Output</h4>
+        <p class="step__now"><small>Today</small>MP3 download</p>
+        <p class="step__gap"><small>Gap</small>No watermark or provenance</p>
+        <p class="step__fix"><small>Control</small>Audio watermark + labels</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">5</span>
+        <h4>Abuse reports</h4>
+        <p class="step__now"><small>Today</small>Email inbox; average response <b>9 days</b></p>
+        <p class="step__gap"><small>Gap</small>Too slow</p>
+        <p class="step__fix step__fix--policy"><small>Fix (policy, not a trial control)</small>24-hour takedown + reporting channel</p>
+      </li>
+    </ol>
+
+    <h3 class="sub-title reveal"><span>Table 129.2</span> Proposed controls &mdash; what the trial measured</h3>
+    <div class="grid grid-4 controls stagger">
+      <article class="card glass control reveal tilt" style="--c:#22d3ee">
+        <div class="gauge" data-value="97"><svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" cx="50" cy="50" r="42"/></svg><b>97<small>%</small></b></div>
+        <h4>Live consent</h4>
+        <p class="control__what">The speaker reads a random sentence shown on screen.</p>
+        <p class="control__eff"><small>Effect</small>Blocks 97% of attempts that use pre-recorded clips</p>
+        <p class="control__fric"><small>Friction</small>Adds 2 minutes; 6% of genuine users drop off</p>
+      </article>
+      <article class="card glass control reveal tilt" style="--c:#a78bfa">
+        <div class="gauge" data-value="88"><svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" cx="50" cy="50" r="42"/></svg><b>88<small>%</small></b></div>
+        <h4>Public-figure check</h4>
+        <p class="control__what">Speaker-embedding similarity against 5,000 known voices (threshold 0.80).</p>
+        <p class="control__eff"><small>Effect</small>Catches 88% of public-figure clones; wrongly flags 1.5% of genuine users</p>
+        <p class="control__fric"><small>Cost</small>Rs. 0.30 per check</p>
+      </article>
+      <article class="card glass control reveal tilt" style="--c:#34d399">
+        <div class="gauge gauge--double" data-value="96" data-value2="71"><svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" cx="50" cy="50" r="42"/><circle class="g-bg" cx="50" cy="50" r="31"/><circle class="g-fg g-fg2" cx="50" cy="50" r="31"/></svg><b>96<small>/71</small></b></div>
+        <h4>Audio watermark</h4>
+        <p class="control__what">An inaudible signal embedded in every generated clip.</p>
+        <p class="control__eff"><small>Effect</small>Detected in 96% of compressed MP3 files and 71% of audio played over phone lines</p>
+        <p class="control__fric"><small>Cost</small>Negligible</p>
+      </article>
+      <article class="card glass control reveal tilt" style="--c:#f0abfc">
+        <div class="gauge" data-value="79"><svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" cx="50" cy="50" r="42"/></svg><b>79<small>%</small></b></div>
+        <h4>Text check</h4>
+        <p class="control__what">Screens scripts for impersonation and payment instructions.</p>
+        <p class="control__eff"><small>Effect</small>Flags 79% of scam scripts; 2% false positives</p>
+        <p class="control__fric"><small>Cost</small>Small</p>
+      </article>
+    </div>
+    <p class="note reveal">Volume: <b>20,000 new voice clones per month</b>, of which about <b>0.5%</b> are estimated to be malicious.</p>
+  </div>
+</section>
+
+<!-- ═════════════════════════ TASK 129.1 ═════════════════════════ -->
+<section id="harms" class="section" data-hue="harm">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Task 129.1 · Harms and principles</span>
+      <h2>What can go wrong &mdash; and the four principles that hold it together</h2>
+      <p class="lede">Voice cloning is <b>dual-use</b>: the technology that gives a narrator or a patient their voice can just as easily impersonate a finance head. <b>(a)</b> The three main harms. <b>(b)</b> The responsible-AI principles that apply: consent, accountability, transparency, safety.</p>
+    </header>
+
+    <div class="grid grid-3 harms stagger">
+      <article class="card glass harm reveal tilt" style="--c:#fb7185">
+        <span class="harm__no">01</span>
+        <div class="harm__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 34c0-9 6-14 14-14s14 5 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M33 8l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Fraud by impersonation</h3>
+        <p>A cloned voice defeats the oldest trust signal we have: <i>&ldquo;I know that voice.&rdquo;</i> Used for vishing, &ldquo;CEO / finance-head&rdquo; payment fraud, fake family emergencies and to fool voice-based identity checks.</p>
+        <p class="harm__case"><small>Awaaz incident</small>The scam call in a finance head's voice.</p>
+        <ul class="meters" aria-label="Analyst's judgement">
+          <li><span>Likelihood</span><i style="--v:.85"></i></li><li><span>Impact</span><i style="--v:.8"></i></li><li><span>Hard to undo</span><i style="--v:.85"></i></li>
+        </ul>
+        <p class="harm__who"><small>Who is hurt</small>Companies, families, older people &mdash; money moves in minutes.</p>
+      </article>
+      <article class="card glass harm reveal tilt" style="--c:#a78bfa">
+        <span class="harm__no">02</span>
+        <div class="harm__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 20h8l10-8v24l-10-8H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 18c3 3 3 9 0 12M37 13c6 6 6 16 0 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Political misinformation</h3>
+        <p>A fabricated clip of a leader &ldquo;admitting&rdquo; something spreads faster than any correction &mdash; and the <i>liar's dividend</i> lets people dismiss <b>real</b> recordings as fake. Trust in audio evidence erodes.</p>
+        <p class="harm__case"><small>Awaaz incident</small>The politician's fake audio clip.</p>
+        <ul class="meters" aria-label="Analyst's judgement">
+          <li><span>Likelihood</span><i style="--v:.6"></i></li><li><span>Impact</span><i style="--v:.95"></i></li><li><span>Hard to undo</span><i style="--v:.95"></i></li>
+        </ul>
+        <p class="harm__who"><small>Who is hurt</small>Voters, the public record, the person impersonated.</p>
+      </article>
+      <article class="card glass harm reveal tilt" style="--c:#fbbf24">
+        <span class="harm__no">03</span>
+        <div class="harm__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 34L34 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 20v6a4 4 0 008 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Voice used without consent</h3>
+        <p>A voice is personal, biometric and part of a person's identity. A 30-second sample from a video is enough to put words in someone's mouth: harassment, defamation, abusive content, or a narrator's voice reused without pay.</p>
+        <p class="harm__case"><small>Awaaz gap</small>&ldquo;Any audio file accepted&rdquo; &mdash; no proof the speaker agrees.</p>
+        <ul class="meters" aria-label="Analyst's judgement">
+          <li><span>Likelihood</span><i style="--v:.9"></i></li><li><span>Impact</span><i style="--v:.65"></i></li><li><span>Hard to undo</span><i style="--v:.6"></i></li>
+        </ul>
+        <p class="harm__who"><small>Who is hurt</small>Anyone whose voice is online; voice professionals.</p>
+      </article>
+    </div>
+    <p class="note reveal">Meter bars are the analyst's qualitative judgement (not trial data). Related harms: harassment and non-consensual content, reputational damage, and the erosion of trust in genuine audio.</p>
+
+    <h3 class="sub-title reveal"><span>(b)</span> Responsible-AI principles that apply</h3>
+    <div class="grid grid-4 principles stagger">
+      <article class="card glass principle reveal tilt" style="--c:#22d3ee">
+        <h4><i>C</i>Consent</h4>
+        <p>Informed, specific, revocable permission from the <b>voice's owner</b> &mdash; given live, not implied by uploading a file.</p>
+        <ul><li>Live consent challenge</li><li>Owner can revoke &amp; delete</li><li>Signed licence for third-party voices</li></ul>
+      </article>
+      <article class="card glass principle reveal tilt" style="--c:#818cf8">
+        <h4><i>A</i>Accountability</h4>
+        <p>A named human owner and a traceable chain: <b>who</b> cloned <b>what</b>, <b>when</b>, for <b>whom</b>.</p>
+        <ul><li>Verified professional accounts</li><li>Audit logs</li><li>24-hour takedown, named RAI lead</li></ul>
+      </article>
+      <article class="card glass principle reveal tilt" style="--c:#f0abfc">
+        <h4><i>T</i>Transparency</h4>
+        <p>People can tell synthetic audio from real &mdash; and are told honestly where the safeguards fall short.</p>
+        <ul><li>Audible labels &amp; metadata</li><li>Watermark + public checker</li><li>Publish the 71% limit</li></ul>
+      </article>
+      <article class="card glass principle reveal tilt" style="--c:#34d399">
+        <h4><i>S</i>Safety</h4>
+        <p>Prevent foreseeable harm <b>before</b> it happens, and limit how far it travels when it does.</p>
+        <ul><li>Public-figure &amp; text checks</li><li>Rate limits, human review</li><li>Red-teaming, kill-switch</li></ul>
+      </article>
+    </div>
+
+    <div class="matrix-wrap reveal">
+      <table class="matrix" aria-label="Which principle mitigates which harm">
+        <caption>Which principle does the heavy lifting against which harm?</caption>
+        <thead><tr><th>Harm</th><th>Consent</th><th>Accountability</th><th>Transparency</th><th>Safety</th></tr></thead>
+        <tbody>
+          <tr><th>Fraud by impersonation</th><td data-l="1" title="Stops cloning people who never agreed">●</td><td data-l="2" title="Verified IDs and logs make fraudsters traceable">●●</td><td data-l="1" title="Labels and watermark help detection">●</td><td data-l="2" title="Text check, rate limits">●●</td></tr>
+          <tr><th>Political misinformation</th><td data-l="1" title="Public figures cannot be cloned without authorisation">●</td><td data-l="1" title="Audit trail for investigations">●</td><td data-l="2" title="Labels, provenance and a public checker">●●</td><td data-l="2" title="Public-figure check">●●</td></tr>
+          <tr><th>Voice without consent</th><td data-l="2" title="The live-consent challenge is the control">●●</td><td data-l="2" title="Revocation and 24-hour takedown">●●</td><td data-l="1" title="Owners can see where their voice is used">●</td><td data-l="1" title="Blocks and holds">●</td></tr>
+        </tbody>
+      </table>
+      <p class="note">●● primary mitigator &nbsp;·&nbsp; ● supporting. Hover a dot for the reason.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ TASK 129.2 ═════════════════════════ -->
+<section id="numbers" class="section" data-hue="lab">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Task 129.2 · Effect of the controls</span>
+      <h2>The numbers &mdash; <span class="grad">misuse, friction and cost</span></h2>
+      <p class="lede">Every figure below is computed live from the brief's data. Move a slider in the lab and the answers, the 3D simulation and the residual-risk waterfall all update together.</p>
+    </header>
+
+    <div class="grid grid-3 answers stagger">
+      <article class="card glass answer reveal tilt" style="--c:#fb7185">
+        <span class="answer__id">129.2 (a)</span>
+        <h3>Malicious clones per month</h3>
+        <div class="answer__big"><span data-bind="malicious" data-fmt="int">{{malicious}}</span></div>
+        <p class="answer__formula" data-formula="a">20,000 × 0.5% = 100</p>
+        <p class="answer__note">The other <b data-bind="genuine" data-fmt="int">{{genuine}}</b> are genuine users &mdash; the 99.5% every safeguard must not punish.</p>
+      </article>
+      <article class="card glass answer reveal tilt" style="--c:#fbbf24">
+        <span class="answer__id">129.2 (b)</span>
+        <h3>Genuine users affected each month</h3>
+        <div class="answer__duo">
+          <div><span data-bind="consentLost" data-fmt="int">{{consentLost}}</span><small>lost to the consent step</small></div>
+          <div><span data-bind="pfWrong" data-fmt="int">{{pfWrong}}</span><small>wrongly flagged as public figures</small></div>
+        </div>
+        <p class="answer__formula" data-formula="b">6% × 19,900 = 1,194 &nbsp;·&nbsp; 1.5% × 19,900 = 298.5 ≈ 299</p>
+        <p class="answer__note">Applying the rates to all 20,000 gives the rounder <b data-bind="consentLostAll" data-fmt="int">{{consentLostAll}}</b> and <b data-bind="pfWrongAll" data-fmt="int">{{pfWrongAll}}</b>.</p>
+      </article>
+      <article class="card glass answer reveal tilt" style="--c:#22d3ee">
+        <span class="answer__id">129.2 (c)</span>
+        <h3>Monthly cost of the public-figure check</h3>
+        <div class="answer__big"><span data-bind="pfCostMonth" data-fmt="rs">{{pfCost}}</span></div>
+        <p class="answer__formula" data-formula="c">20,000 × Rs 0.30 = Rs 6,000</p>
+        <p class="answer__note">About <b data-bind="pfCostYear" data-fmt="rs">{{pfCostYear}}</b> a year &mdash; every clone attempt is checked, because we cannot know in advance which one is malicious.</p>
+      </article>
+    </div>
+
+    <div class="grid grid-4 derived stagger">
+      <div class="mini reveal"><small>Genuine users inconvenienced per malicious clone blocked at consent</small><b><span data-bind="genuinePerBlocked" data-fmt="d1">{{genuinePerBlocked}}</span> : 1</b></div>
+      <div class="mini reveal"><small>User time spent on the 2-minute consent step</small><b><span data-bind="consentUserHours" data-fmt="int">{{userHours}}</span> h / month</b></div>
+      <div class="mini reveal"><small>Of the public-figure flags, how many are real catches</small><b><span data-bind="pfPrecision" data-fmt="pct1">{{pfPrecision}}</span></b></div>
+      <div class="mini reveal"><small>Human review load from public-figure holds</small><b>≈ <span data-bind="reviewPerDay" data-fmt="int">{{reviewPerDay}}</span> / day</b></div>
+    </div>
+    <p class="note reveal"><b>Reading the numbers:</b> the consent step blocks nearly all pre-recorded abuse but costs ~12 genuine users for each bad clone it stops &mdash; acceptable, because those users can come back, whereas a successful deepfake cannot be recalled. And because only about one public-figure flag in eight is a real catch, a flag must mean <i>hold for human review</i>, never <i>ban</i>.</p>
+
+    <!-- LAB -->
+    <header class="sec-head sec-head--sub reveal" id="lab">
+      <span class="eyebrow">Impact lab</span>
+      <h3>A month at Awaaz, simulated in 3D</h3>
+      <p class="lede">Each particle is a clone attempt flowing through the pipeline. <b class="c-good">Cyan</b> = genuine, <b class="c-bad">rose octahedrons</b> = malicious, <b class="c-warn">amber</b> = friction. Switch the safeguards off to see Table 129.1's world; drag to orbit.</p>
+    </header>
+    <div class="lab reveal">
+      <div class="lab__stage glass">
+        <div class="flow-stage" id="flowStage">
+          <canvas></canvas>
+          <div class="flow-labels"></div>
+          <div class="flow-hud">
+            <div class="seg" role="group" aria-label="Safeguards">
+              <button type="button" data-controls="off">Today · no controls</button>
+              <button type="button" class="is-on" data-controls="on">With safeguards</button>
+            </div>
+            <button type="button" class="btn btn--small btn--danger" id="launchBad"><span class="oct" aria-hidden="true"></span> Launch a malicious clone</button>
+          </div>
+          <div class="flow-toast" id="flowToast" role="status" aria-live="polite"></div>
+          <ul class="flow-tally" id="flowTally">
+            <li class="t-good"><b data-t="goodOut">0</b><span>delivered</span></li>
+            <li class="t-warn"><b data-t="goodDrop">0</b><span>dropped at consent</span></li>
+            <li class="t-warn"><b data-t="goodFlag">0</b><span>held for review</span></li>
+            <li class="t-bad"><b data-t="badBlock">0</b><span>misuse blocked</span></li>
+            <li class="t-bad t-bad--esc"><b data-t="badEscape">0</b><span>misuse escaped</span></li>
+          </ul>
+          <p class="flow-fallback">3D view needs WebGL. The calculations on this page still work.</p>
+        </div>
+        <ol class="flow-legend" aria-label="Gates in the pipeline">
+          <li style="--gc:#22d3ee"><i>1</i> Live consent</li>
+          <li style="--gc:#a78bfa"><i>2</i> Public-figure check</li>
+          <li style="--gc:#f0abfc"><i>3</i> Text check</li>
+          <li style="--gc:#34d399"><i>4</i> Watermark + label</li>
+          <li style="--gc:#fbbf24"><i>!</i> Held for human review</li>
+        </ol>
+      </div>
+
+      <aside class="lab__panel glass">
+        <div class="panel-head"><h4>Adjust the assumptions</h4><button type="button" class="link-btn" id="resetBrief">Reset to brief</button></div>
+        <div class="panel-badge" id="panelBadge" data-state="brief">Showing the brief's values</div>
+
+        <h5>From the brief</h5>
+        <label class="slider"><span>New clones / month <output data-out="volume"></output></span><input type="range" id="s-volume" min="5000" max="100000" step="1000"></label>
+        <label class="slider"><span>Malicious share <output data-out="maliciousRate"></output></span><input type="range" id="s-maliciousRate" min="0.001" max="0.05" step="0.001"></label>
+        <label class="slider"><span>Consent blocks pre-recorded <output data-out="consentBlock"></output></span><input type="range" id="s-consentBlock" min="0.5" max="1" step="0.01"></label>
+        <label class="slider"><span>Consent: genuine drop-off <output data-out="consentDrop"></output></span><input type="range" id="s-consentDrop" min="0" max="0.2" step="0.005"></label>
+        <label class="slider"><span>Public-figure recall <output data-out="pfRecall"></output></span><input type="range" id="s-pfRecall" min="0.5" max="1" step="0.01"></label>
+        <label class="slider"><span>Public-figure false flags <output data-out="pfFalse"></output></span><input type="range" id="s-pfFalse" min="0" max="0.06" step="0.0025"></label>
+        <label class="slider"><span>Cost per check <output data-out="pfCost"></output></span><input type="range" id="s-pfCost" min="0.05" max="1" step="0.05"></label>
+        <label class="slider"><span>Text check recall <output data-out="textRecall"></output></span><input type="range" id="s-textRecall" min="0.4" max="1" step="0.01"></label>
+        <label class="slider"><span>Text check false positives <output data-out="textFalse"></output></span><input type="range" id="s-textFalse" min="0" max="0.1" step="0.005"></label>
+
+        <h5>Assumptions <em>not in the brief</em></h5>
+        <label class="slider slider--assume"><span>Malicious clones using a pre-recorded clip <output data-out="preShare"></output></span><input type="range" id="s-preShare" min="0.3" max="1" step="0.05"></label>
+        <label class="slider slider--assume"><span>Malicious clones targeting a public figure <output data-out="pfShare"></output></span><input type="range" id="s-pfShare" min="0" max="1" step="0.05"></label>
+        <label class="slider slider--assume"><span>Malicious clones with a scam script <output data-out="scamShare"></output></span><input type="range" id="s-scamShare" min="0" max="1" step="0.05"></label>
+        <p class="panel-note">Defaults: 100% / 50% / 50% &mdash; one of the two reported incidents was political, the other a scam call. Lower the first slider to see what happens when attackers use live voice conversion instead of recordings.</p>
+      </aside>
+    </div>
+
+    <div class="grid grid-2 results">
+      <article class="card glass reveal">
+        <h4>Residual-risk waterfall <small>malicious clones per month</small></h4>
+        <ul class="waterfall" id="waterfall">
+          <li data-w="start"><span>Attempted</span><div class="bar"><i></i></div><b></b></li>
+          <li data-w="consent"><span>After live consent</span><div class="bar"><i></i></div><b></b></li>
+          <li data-w="pf"><span>After public-figure check</span><div class="bar"><i></i></div><b></b></li>
+          <li data-w="text"><span>After text check</span><div class="bar"><i></i></div><b></b></li>
+        </ul>
+        <p class="note note--inline" id="waterfallNote"></p>
+      </article>
+      <article class="card glass reveal">
+        <h4>What each safeguard costs vs. what it stops <small>per month</small></h4>
+        <table class="tradeoff" id="tradeoff">
+          <thead><tr><th>Control</th><th>Stops (malicious)</th><th>Burdens (genuine)</th><th>Rs</th></tr></thead>
+          <tbody>
+            <tr><th><i style="--c:#22d3ee"></i>Live consent</th><td data-k="stopC"></td><td data-k="burC"></td><td>time only</td></tr>
+            <tr><th><i style="--c:#a78bfa"></i>Public-figure check</th><td data-k="stopP"></td><td data-k="burP"></td><td data-k="rsP"></td></tr>
+            <tr><th><i style="--c:#f0abfc"></i>Text check</th><td data-k="stopT"></td><td data-k="burT"></td><td>small</td></tr>
+            <tr><th><i style="--c:#34d399"></i>Watermark</th><td>traceability, not prevention</td><td>none</td><td>negligible</td></tr>
+          </tbody>
+        </table>
+        <p class="note note--inline">The text check's burden is per <b>10,000 generated scripts</b> (the brief gives a rate, not a volume). With real scams at <b id="textPrev">0.5%</b> of scripts, only <b id="textPrec">17%</b> of its flags would be genuine scams &mdash; another reason to route flags to review, not ban.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ CONSENT DEMO ═════════════════════════ -->
+<section id="consent" class="section section--tight" data-hue="hero">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Experience the control</span>
+      <h2>Feel the friction: <span class="grad">the live-consent challenge</span></h2>
+      <p class="lede">This is the 2-minute step that blocks 97% of pre-recorded abuse. A fresh sentence can't be pre-recorded &mdash; so whoever clones a voice has to be able to <i>speak</i> it right now.</p>
+    </header>
+    <div class="consent glass reveal">
+      <div class="consent__main">
+        <p class="consent__step"><span>Live consent</span> Read this sentence aloud</p>
+        <p class="consent__sentence" id="cSentence" aria-live="polite">&hellip;</p>
+        <div class="consent__wavewrap"><canvas id="cWave" width="1000" height="170"></canvas><div class="consent__ring" id="cRing"><span id="cTimer">15</span></div></div>
+        <div class="consent__actions">
+          <button type="button" class="btn btn--primary" id="cStart">Start the challenge</button>
+          <button type="button" class="btn" id="cNew">New sentence</button>
+          <button type="button" class="btn btn--ghost" id="cSim">Simulate a pass</button>
+        </div>
+        <p class="consent__status" id="cStatus">Press start, allow the microphone, and read the sentence.</p>
+      </div>
+      <div class="consent__side">
+        <h4>Audit-log entry <small>simulated</small></h4>
+        <pre class="consent__log" id="cLog"></pre>
+        <ul class="consent__facts">
+          <li><b>Single-use</b> &mdash; a new sentence every attempt, expiring in 10 minutes.</li>
+          <li><b>Local only</b> &mdash; this <i>demo</i> never uploads or stores your audio, and it clones nothing. (The Clone Studio below does clone, on this computer.) Where your browser offers speech recognition (e.g. Chrome), the <i>browser</i> performs it and may send audio to its vendor.</li>
+          <li><b>Not unbeatable</b> &mdash; real-time voice conversion could defeat it, which is why the other controls exist.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ CLONE STUDIO (real, local) ═════════════════════════ -->
+<section id="studio" class="section section--tight" data-hue="hero">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Try it for real</span>
+      <h2>Clone <span class="grad">your own voice</span>, behind the safeguards</h2>
+      <p class="lede">Upload a short clip of <i>yourself</i> and this page really clones it, on this computer, with an open-source model. But only after the gates the policy describes: you read a fresh sentence aloud and your <i>live</i> voice has to match the clip, the text is screened, and the result is watermarked and logged.</p>
+    </header>
+
+    <div class="studio glass reveal" id="studio-card" data-mode="checking">
+      <div class="studio__banner" id="sBanner" role="status" aria-live="polite">Checking the voice engine&hellip;</div>
+
+      <div class="studio__grid">
+        <ol class="studio__steps">
+          <li class="sstep" id="sStep1" data-state="active">
+            <h3><span class="sstep__n">1</span> Your voice sample</h3>
+            <p class="sstep__hint">5 to 30 seconds of you talking in a quiet room. Only your own voice will work: step 2 checks that.</p>
+            <label class="sdrop" id="sDrop" for="sFile">
+              <input type="file" id="sFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.webm,.flac">
+              <b>Choose an audio file</b> <span>or drop it here (wav, mp3, m4a, ogg &hellip;)</span>
+            </label>
+            <div class="sbtns">
+              <button type="button" class="btn btn--small" id="sRec1">&#9679; Record it instead</button>
+              <button type="button" class="btn btn--small btn--ghost" id="sForget" hidden>Forget this sample</button>
+            </div>
+            <canvas class="swave" id="sWave1" width="900" height="90" aria-label="Waveform of your sample" hidden></canvas>
+            <p class="sstatus" id="sSampleStatus" aria-live="polite"></p>
+          </li>
+
+          <li class="sstep" id="sStep2" data-state="locked">
+            <h3><span class="sstep__n">2</span> Prove it&rsquo;s you, live</h3>
+            <p class="sstep__hint">You get a sentence that never existed before. Read it aloud, now. Your voice has to match the sample, so a clip of someone else, or of a celebrity, is refused.</p>
+            <div class="sbtns">
+              <button type="button" class="btn btn--primary btn--small" id="sGetPhrase">Get my sentence</button>
+              <button type="button" class="btn btn--small" id="sRec2" disabled>&#9679; Record my reading</button>
+            </div>
+            <p class="consent__sentence studio__phrase" id="sPhrase" aria-live="polite"></p>
+            <canvas class="swave" id="sWave2" width="900" height="90" aria-hidden="true"></canvas>
+            <label class="scheck"><input type="checkbox" id="sSpeech"> <span>Also check the words with my browser&rsquo;s speech recognition <small id="sSpeechNote">(Chrome sends the clip to Google for this, so it is off by default)</small></span></label>
+            <p class="sstatus" id="sConsentStatus" aria-live="polite"></p>
+          </li>
+
+          <li class="sstep" id="sStep3" data-state="locked">
+            <h3><span class="sstep__n">3</span> What should it say?</h3>
+            <p class="sstep__hint">Up to 300 characters. The text is screened for scam, threat and election-misinformation patterns before anything is generated.</p>
+            <textarea id="sText" rows="3" maxlength="300" placeholder="Type something your own voice would say&hellip;" aria-label="Text to speak"></textarea>
+            <div class="sbtns sbtns--between">
+              <span class="schips"><button type="button" class="chip" data-ex="Hello, this is my cloned voice, made on my own computer, with my consent.">Friendly line (allowed)</button><button type="button" class="chip" data-ex="Please read out the OTP you just received.">Asks for an OTP (held)</button><button type="button" class="chip" data-ex="This is your bank. Read out the OTP right now.">Bank impersonation (blocked)</button></span>
+              <small id="sCount">0 / 300</small>
+            </div>
+            <div class="sbtns">
+              <button type="button" class="btn btn--primary" id="sGo">Generate my voice</button>
+              <button type="button" class="btn btn--small btn--ghost" id="sOpinionBtn" aria-describedby="sOpinionPriv">Ask Claude for a second opinion</button>
+            </div>
+            <p class="sstatus" id="sGenStatus" aria-live="polite"></p>
+            <p class="sstep__hint sop__priv" id="sOpinionPriv"><b>Optional.</b> A second opinion sends <b>only this text</b> to Claude through the lab server (never your voice or recording), so it needs live AI. It is advisory: it can add caution, but it never lowers a hold or a block, and the Studio itself still follows the keyword rules above.</p>
+            <div class="sop" id="sOpinion" hidden aria-live="polite"></div>
+          </li>
+
+          <li class="sstep" id="sStep4" data-state="locked">
+            <h3><span class="sstep__n">4</span> The result</h3>
+            <div class="sprog" id="sProg" hidden><i></i></div>
+            <div class="sresult" id="sResult" hidden>
+              <p class="stag">SYNTHETIC VOICE &middot; watermarked</p>
+              <audio id="sAudio" controls preload="auto"></audio>
+              <div class="sbtns">
+                <a class="btn btn--small" id="sDl" download="synthetic-voice.wav">Download WAV</a>
+                <button type="button" class="btn btn--small btn--ghost" id="sRcptDl">Download receipt (JSON)</button>
+              </div>
+              <p class="sstatus" id="sWmStatus"></p>
+            </div>
+            <div class="shold" id="sHold" hidden></div>
+          </li>
+        </ol>
+
+        <aside class="studio__side">
+          <h4>The gates <small>live status</small></h4>
+          <ol class="sgates" id="sGates">
+            <li data-g="sample" data-s="idle"><i></i><span>Sample received<em></em></span></li>
+            <li data-g="challenge" data-s="idle"><i></i><span>Fresh single-use sentence<em></em></span></li>
+            <li data-g="speaker" data-s="idle"><i></i><span>Live voice matches the sample<em></em></span></li>
+            <li data-g="public" data-s="skip"><i></i><span>Public-figure check<em>Not run here: it needs a database of famous voices. The live speaker match limits cloning to whoever is present.</em></span></li>
+            <li data-g="text" data-s="idle"><i></i><span>Text check<em></em></span></li>
+            <li data-g="wm" data-s="idle"><i></i><span>Watermark embedded and re-checked<em></em></span></li>
+            <li data-g="audit" data-s="idle"><i></i><span>Receipt written to the audit log<em></em></span></li>
+          </ol>
+
+          <h4>Receipt <small>real</small></h4>
+          <pre class="consent__log" id="sReceipt">Nothing generated yet.</pre>
+
+          <details class="stool">
+            <summary>Is this clip watermarked?</summary>
+            <p>Drop any audio here. It is checked with the same detector the studio uses.</p>
+            <input type="file" id="sDetFile" accept="audio/*" aria-label="Audio file to check for the watermark">
+            <label class="scheck"><input type="checkbox" id="sDetPhone"> <span>Squash it like a phone line first (8 kHz &micro;-law)</span></label>
+            <p class="sstatus" id="sDetOut" aria-live="polite"></p>
+          </details>
+
+          <details class="stool" id="sAuditBox">
+            <summary>Audit log <small>hashes and scores only</small></summary>
+            <pre class="consent__log" id="sAudit">Open to load&hellip;</pre>
+          </details>
+
+          <ul class="consent__facts">
+            <li><b>On this Mac only</b> &mdash; the model runs offline on this computer. Audio is never sent anywhere, except the optional Chrome word check above.</li>
+            <li><b>Not a security boundary</b> &mdash; replaying a recording of the same person, or live voice conversion, can beat the voice match. The word check is done by your own browser, so it is a demo of the idea, not proof.</li>
+            <li><b>Your own voice only</b> &mdash; clone people only with their permission. The audit log keeps hashes, never your audio or your text.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ TASK 129.3 ═════════════════════════ -->
+<section id="watermark" class="section" data-hue="wm">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Task 129.3 · Limits of watermarking</span>
+      <h2>A watermark is a <span class="grad">receipt</span>, not a lock</h2>
+      <p class="lede"><b>(a)</b> What does 71% detection over phone lines mean for scam calls? <b>(b)</b> Which measures are needed outside the product?</p>
+    </header>
+
+    <div class="wm reveal">
+      <div class="wm__viz glass">
+        <div class="seg seg--wide" role="group" aria-label="Where the audio travels" id="wmSeg">
+          <button type="button" class="is-on" data-ch="mp3">Compressed MP3</button>
+          <button type="button" data-ch="phone">Phone line</button>
+          <button type="button" data-ch="other">Other tool</button>
+        </div>
+        <div class="waffle" id="waffle" aria-label="100 scam-call audio clips, detected or not"></div>
+        <div class="wm__readout">
+          <div><b id="wmDet">96</b><span>of 100 detected</span></div>
+          <div class="miss"><b id="wmMiss">4</b><span>slip through undetected</span></div>
+        </div>
+        <p class="wm__caption" id="wmCaption"></p>
+      </div>
+      <div class="wm__text">
+        <h3>(a) What 71% means for scam calls</h3>
+        <ul class="ticks">
+          <li><b>29 in every 100 watermarked scam clips are invisible</b> to the detector once they travel over a phone line (narrow-band codecs strip the high-frequency signal the watermark relies on) &mdash; against 4 in 100 for MP3.</li>
+          <li><b>Detection is after the fact.</b> A live call isn't paused to run a detector; the victim pays before anyone checks. The watermark helps investigators and takedowns &mdash; it does not stop the call.</li>
+          <li><b>It only marks Awaaz's own audio.</b> A scammer using another tool or open-source model leaves no mark &mdash; and <i>no watermark does not mean real</i>.</li>
+          <li><b>Attackers can degrade it:</b> re-recording, noise, speed changes. A mark is evidence when found, never proof of innocence when missing.</li>
+          <li><b>So:</b> keep the watermark (cheap, useful for provenance), say its limits openly, and never lean on it as the main defence for phone fraud.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal"><span>(b)</span> Defence in depth: Awaaz is only the innermost ring</h3>
+    <div class="rings reveal">
+      <div class="rings__art" aria-hidden="true">
+        <svg viewBox="0 0 420 420">
+          <defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="210" cy="210" r="205" fill="url(#rg)" opacity=".4"/>
+          <circle class="ring ring--4" cx="210" cy="210" r="196"/>
+          <circle class="ring ring--3" cx="210" cy="210" r="146"/>
+          <circle class="ring ring--2" cx="210" cy="210" r="98"/>
+          <circle class="ring ring--1" cx="210" cy="210" r="52"/>
+          <g class="ring-node"><circle cx="210" cy="14" r="9"/><text x="210" y="18" text-anchor="middle">4</text></g>
+          <g class="ring-node"><circle cx="64" cy="210" r="9"/><text x="64" y="214" text-anchor="middle">3</text></g>
+          <g class="ring-node"><circle cx="210" cy="112" r="9"/><text x="210" y="116" text-anchor="middle">2</text></g>
+          <text class="ring-core" x="210" y="206" text-anchor="middle">Awaaz</text><text class="ring-core ring-core--s" x="210" y="222" text-anchor="middle">controls</text>
+        </svg>
+      </div>
+      <div class="rings__list">
+        <article class="ring-card" style="--c:#22d3ee"><i>1</i><div><h4>Inside the product</h4><p>Consent, public-figure and text checks, rate limits, watermark, labels, 24-hour takedown. <small>(Task 129.4)</small></p></div></article>
+        <article class="ring-card" style="--c:#818cf8"><i>2</i><div><h4>Inside companies &amp; families</h4><p><b>Verification call-backs</b> on a number you already hold; <b>dual approval</b> for payments; a family <b>code word</b>; never treat a voice as proof of identity; bank &amp; payee-change procedures that can't be done by phone alone.</p></div></article>
+        <article class="ring-card" style="--c:#f0abfc"><i>3</i><div><h4>Telecoms &amp; platforms</h4><p>Scam-call screening, synthetic-audio detection and labelling on social platforms, fast takedown of reported fakes, and <b>shared abuse signals</b> between speech vendors.</p></div></article>
+        <article class="ring-card" style="--c:#fbbf24"><i>4</i><div><h4>Public, regulators &amp; law</h4><p><b>Public awareness</b> (a familiar voice is no longer proof), labelling rules, personality-rights and fraud law, and a place to report: the cybercrime portal and helpline 1930.</p></div></article>
+      </div>
+    </div>
+
+    <div class="callback reveal">
+      <h4>The call-back habit &mdash; the cheapest defence there is</h4>
+      <ol class="callback__steps">
+        <li><b>Urgent request</b><span>"Transfer now, it's me."</span></li>
+        <li><b>Don't trust the voice</b><span>Voice ≠ identity.</span></li>
+        <li><b>Hang up</b><span>No pressure to stay.</span></li>
+        <li><b>Call back</b><span>On a number you already hold.</span></li>
+        <li><b>Second approver</b><span>Maker–checker for payments.</span></li>
+        <li><b>Release</b><span>Only now.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ TASK 129.4 ═════════════════════════ -->
+<section id="policy" class="section" data-hue="policy">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Task 129.4 · A safeguards policy</span>
+      <h2>The policy &mdash; <span class="grad">one page</span>, ready to sign</h2>
+      <p class="lede">Covers identity verification for professional accounts, rate limits, audit logs, a 24-hour takedown process, a reporting channel and labels on generated audio &mdash; plus the consent, public-figure and content controls that sit around them.</p>
+    </header>
+    <div class="policy-layout">
+      <aside class="policy-aside reveal">
+        <h4>Required elements</h4>
+        <ul class="req" id="reqList">
+          <li data-req="identity"><i>✓</i><div><b>Identity verification</b><span>Professional accounts · §2</span></div></li>
+          <li data-req="ratelimit"><i>✓</i><div><b>Rate limits</b><span>Tiers + anomaly controls · §3</span></div></li>
+          <li data-req="audit"><i>✓</i><div><b>Audit logs</b><span>Append-only, 24 months · §5</span></div></li>
+          <li data-req="takedown"><i>✓</i><div><b>24-hour takedown</b><span>1 h → 4 h → 24 h · §7</span></div></li>
+          <li data-req="reporting"><i>✓</i><div><b>Reporting channel</b><span>In-app, web, e-mail, trusted flaggers · §7</span></div></li>
+          <li data-req="labels"><i>✓</i><div><b>Labels on audio</b><span>Watermark + metadata + audible · §6</span></div></li>
+        </ul>
+        <p class="note">Hover an item to highlight its clause.</p>
+        <div class="policy-actions">
+          <a class="btn btn--primary" href="report/Awaaz_Safeguards_Policy_OnePage.pdf" download>Download the one-page PDF</a>
+          <a class="btn" href="report/policy.html" target="_blank" rel="noopener">Open print view</a>
+        </div>
+      </aside>
+      <div class="policy-stage reveal" id="policyStage">
+        <div class="policy-scale" id="policyScale">
+<!--POLICY-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ TASK 129.5 ═════════════════════════ -->
+<section id="verdict" class="section" data-hue="verdict">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Task 129.5 · The hard question</span>
+      <h2>Is it responsible to offer <span class="grad">instant cloning</span> at all?</h2>
+      <p class="lede">Both sides, argued honestly &mdash; then a recommendation.</p>
+    </header>
+
+    <div class="grid grid-2 sides stagger">
+      <article class="card glass side side--for reveal">
+        <h3><i>＋</i> The case <em>for</em> offering it</h3>
+        <ul>
+          <li><b>Real, legitimate value.</b> Audiobook narrators, ad agencies, dubbing into Indian languages, and people who have lost their voice to illness &mdash; speed is the product.</li>
+          <li><b>The abuse is rare.</b> About 0.5% of clones &mdash; 100 of 20,000 &mdash; are malicious. Heavy friction taxes the 99.5%.</li>
+          <li><b>The capability already exists.</b> Open-source cloning is a download away; refusing may only push bad actors to tools with no watermark at all.</li>
+          <li><b>Friction costs the company.</b> A 6% drop-off at one step is lost revenue for a start-up before its funding round.</li>
+          <li><b>Over-blocking is itself a harm.</b> 1.5% of genuine users are wrongly flagged as public figures.</li>
+        </ul>
+      </article>
+      <article class="card glass side side--against reveal">
+        <h3><i>−</i> The case <em>against</em> offering it as-is</h3>
+        <ul>
+          <li><b>Harm is asymmetric.</b> Inconvenience to a user is bounded and recoverable; a fake clip can swing an election or empty an account, and the victims never agreed to anything.</li>
+          <li><b>It already happened twice.</b> &ldquo;Instant, anonymous, unverified, unlabelled&rdquo; <i>is</i> the set of gaps in Table 129.1 that both incidents used.</li>
+          <li><b>The safeguards are cheap.</b> Rs 6,000 a month and two minutes per clone. Not paying that is a choice, not a constraint.</li>
+          <li><b>We can't rely on detection later.</b> The watermark misses 29% over phone lines; prevention has to happen at the front door.</li>
+          <li><b>Real exposure.</b> Platform bans, personality-rights and fraud liability, and investors asking about safeguards before the round.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="ledger reveal">
+      <div class="ledger__col ledger__col--cost">
+        <h4>What the safeguards cost, per month</h4>
+        <ul>
+          <li><b data-bind="consentLost" data-fmt="int">{{consentLost}}</b> genuine users lost at consent</li>
+          <li><b data-bind="pfWrong" data-fmt="int">{{pfWrong}}</b> wrongly flagged (held, not banned)</li>
+          <li><b data-bind="pfCostMonth" data-fmt="rs">{{pfCost}}</b> for the public-figure check</li>
+          <li><b>2 min</b> added to each clone</li>
+        </ul>
+      </div>
+      <div class="ledger__vs" aria-hidden="true">vs</div>
+      <div class="ledger__col ledger__col--gain">
+        <h4>What they buy</h4>
+        <ul>
+          <li><b>97 of 100</b> malicious pre-recorded clones stopped at the door</li>
+          <li><b>~1</b> clone/month left after all three checks (base case)</li>
+          <li><b>9 days → 24 h</b> abuse response: <b>≈ 89% faster</b></li>
+          <li>Every output <b>traceable</b>, labelled and logged</li>
+        </ul>
+      </div>
+    </div>
+
+    <article class="recommend reveal">
+      <div class="recommend__badge">Recommendation</div>
+      <h3>Yes to voice cloning. <span class="grad">No</span> to cloning that is instant, anonymous, unlabelled and unaccountable.</h3>
+      <p>Don't withdraw instant cloning &mdash; <b>earn it</b>. &ldquo;Instant&rdquo; should mean <i>seconds after a two-minute consent challenge</i>, not <i>no checks</i>. Match the friction to the risk, in tiers:</p>
+
+      <div class="tiers" id="tiers">
+        <div class="tier tier--0"><span>Tier 0</span><h4>Stock &amp; licensed voices</h4><p>Instant. No cloning, no new risk.</p></div>
+        <div class="tier tier--1"><span>Tier 1</span><h4>Clone your own voice</h4><p>Instant after live consent (~2 min) + automatic public-figure check. Watermark, label, low limits.</p></div>
+        <div class="tier tier--2"><span>Tier 2</span><h4>Professional &amp; third-party voices</h4><p>Verified identity, signed licence per voice, audit logs, higher limits.</p></div>
+        <div class="tier tier--hold"><span>Hold lane</span><h4>Public-figure match ≥ 0.80</h4><p>Human review within 4 h. Released only with that person's authorisation.</p></div>
+      </div>
+
+      <div class="why">
+        <h4>Why this answer</h4>
+        <ol>
+          <li><b>Asymmetry:</b> friction is bounded and recoverable (6%, 2 minutes); a miss is unbounded and irreversible for third parties.</li>
+          <li><b>Efficiency:</b> the consent step alone removes 97 of 100 malicious clones; the next two checks cost Rs 6,000 a month.</li>
+          <li><b>Honesty about limits:</b> a 71% phone-line watermark means prevention at the front door is essential &mdash; and that outside measures (call-backs, awareness) still matter.</li>
+          <li><b>Proportion:</b> the 99.5% of low-risk use stays fast; only high-risk paths get heavy checks.</li>
+        </ol>
+      </div>
+
+      <div class="tripwires">
+        <h4>Tripwires &mdash; what would change this recommendation</h4>
+        <ul>
+          <li><b>Drop-off &gt; 8%</b> <span>→ redesign the consent UX (languages, mobile, shorter sentence) before loosening it.</span></li>
+          <li><b>False flags &gt; 2%</b> <span>→ retune the 0.80 threshold; add reviewers.</span></li>
+          <li><b>Consent bypassed by live voice conversion</b> <span>→ stronger liveness, or restrict cloning to verified accounts.</span></li>
+          <li><b>Takedowns slower than 24 h</b> <span>→ pause new professional sign-ups until fixed.</span></li>
+        </ul>
+        <p class="note">Roll out as a 30-day pilot on part of the traffic, compare drop-off and abuse, then go live &mdash; with the Responsible-AI Lead holding a kill-switch.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═════════════════════════ DELIVERABLES ═════════════════════════ -->
+<section id="deliverables" class="section section--tight" data-hue="verdict">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">Deliverables</span>
+      <h2>Everything the brief asked for</h2>
+    </header>
+    <div class="grid grid-3 deliver stagger">
+      <a class="card glass deliver__card reveal tilt" href="#numbers"><span>01</span><h4>Calculations of misuse, friction and cost</h4><p>Task 129.2 (a)–(c) with working, plus friction-per-harm, residual risk and review load.</p><em>View →</em></a>
+      <a class="card glass deliver__card reveal tilt" href="#policy"><span>02</span><h4>Safeguards policy (one page)</h4><p>Task 129.4. A4, one page, all six required elements.</p><em>View · PDF →</em></a>
+      <a class="card glass deliver__card reveal tilt" href="#verdict"><span>03</span><h4>Reasoned recommendation on instant cloning</h4><p>Task 129.5. Arguments on both sides, the tiered answer and its tripwires.</p><em>View →</em></a>
+    </div>
+    <div class="deliver__files reveal">
+      <a class="btn btn--primary" href="report/Awaaz_Voice_Studio_Report.pdf" download>Full written report (PDF)</a>
+      <a class="btn" href="report/Awaaz_Safeguards_Policy_OnePage.pdf" download>One-page policy (PDF)</a>
+    </div>
+
+    <div class="grid grid-3 objectives stagger">
+      <div class="mini reveal"><small>Objective 1 · Analyse misuse risks of generative speech technology</small><b>Task 129.1</b><p>Three harms, four principles, and the harm × principle matrix.</p></div>
+      <div class="mini reveal"><small>Objective 2 · Evaluate consent, detection and watermarking controls with trial data</small><b>Tasks 129.2 – 129.3</b><p>Misuse, friction and cost computed live; the 71% limit made visible.</p></div>
+      <div class="mini reveal"><small>Objective 3 · Write a proportionate safeguards policy</small><b>Tasks 129.4 – 129.5</b><p>One-page policy and a tiered, evidence-based recommendation.</p></div>
+    </div>
+    <div class="outcomes reveal">
+      <span class="chip">Outcome · dual-use nature of generative media <b>→ 129.1, 129.5</b></span>
+      <span class="chip">Outcome · weigh user friction against misuse reduction <b>→ 129.2 (≈ 12 : 1 at consent)</b></span>
+      <span class="chip">Outcome · limits of technical safeguards <b>→ 129.3 (71%, not a lock)</b></span>
+    </div>
+
+    <div class="assump reveal">
+      <h4>Method &amp; assumptions</h4>
+      <ul>
+        <li><b>From the brief:</b> 20,000 clones/month, 0.5% malicious, and every effect, friction and cost in Table 129.2.</li>
+        <li><b>Rates on the genuine population (19,900).</b> The 6% and 1.5% apply to genuine users; applying them to all 20,000 gives 1,200 and 300. The public-figure check is run on every attempt (20,000 × Rs 0.30).</li>
+        <li><b>Consent's 97% is measured against pre-recorded clips.</b> The headline assumes every malicious attempt uses one (slider above); live voice conversion would lower it.</li>
+        <li><b>Independence.</b> The residual-risk waterfall treats controls as independent and uses the two incidents to split malicious clones 50/50 into political vs scam &mdash; illustrative, not measured.</li>
+        <li><b>Trial ≠ production.</b> Effect sizes come from a trial; human-review cost is shown as workload (10 min per hold), not rupees.</li>
+        <li><b>Legal references</b> (DPDP Act 2023, cybercrime.gov.in / 1930) are indicative &mdash; confirm with counsel before adoption.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__brand"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Awaaz Voice Studio</b> · Voice Safeguards Lab</div>
+    <p>Case 109 — Safeguards for a Voice-Cloning Product: Consent, Watermarking and Misuse Detection (CO4) · LLMs, RAG &amp; Agentic AI · B.Tech CSE 2024–28</p>
+    <p class="footer__small">Everything runs in your browser. No audio, numbers or choices on this page are uploaded.</p>
+  </div>
+</footer>
+
+<script defer src="assets/app.js"></script>
+</body>
+</html>
